@@ -2,11 +2,14 @@
 // a la forma que consumen las apps de MadaraOS. Para cambiar contenido edita
 // resume.json; este archivo solo traduce campos.
 // Datos propios de MadaraOS (alias, colores, porcentajes) van en `custom.madaraOS`.
+// Una entrada con `"custom": { "madaraOS": { "draft": true } }` es contenido de
+// relleno: no se muestra en ninguna app. Quita la marca cuando el dato sea real.
 import resume from "./resume.json";
 
 type Custom = { custom?: { madaraOS?: Record<string, unknown> } };
 const extra = <T>(item: Custom, key: string): T | undefined =>
     item.custom?.madaraOS?.[key] as T | undefined;
+const published = <T extends Custom>(items: T[] = []) => items.filter((item) => !extra<boolean>(item, "draft"));
 
 const year = (date?: string) => (date ? date.slice(0, 4) : "");
 const period = (start?: string, end?: string) => {
@@ -17,7 +20,8 @@ const period = (start?: string, end?: string) => {
 
 const { basics } = resume;
 const profileUrl = (network: string) =>
-    basics.profiles.find((p) => p.network.toLowerCase() === network.toLowerCase())?.url ?? "";
+    published(basics.profiles as (typeof basics.profiles[number] & Custom)[])
+        .find((p) => p.network.toLowerCase() === network.toLowerCase())?.url ?? "";
 
 const initialsFrom = (name: string) =>
     name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -38,7 +42,7 @@ export const personalInfo = {
     avatarUrl: basics.image ?? "",
 };
 
-export const experience = resume.work.map((job) => ({
+export const experience = published(resume.work as (typeof resume.work[number] & Custom)[]).map((job) => ({
     role: job.position,
     company: job.name,
     period: period(job.startDate, (job as { endDate?: string }).endDate),
@@ -46,7 +50,7 @@ export const experience = resume.work.map((job) => ({
     achievements: job.highlights ?? [],
 }));
 
-export const projects = resume.projects.map((project) => ({
+export const projects = published(resume.projects as (typeof resume.projects[number] & Custom)[]).map((project) => ({
     name: project.name,
     tech: project.keywords ?? [],
     desc: project.summary ?? "",
@@ -64,13 +68,13 @@ type Edu = { institution: string; studyType?: string; area?: string; startDate?:
 type Cert = { name: string; issuer?: string; date?: string };
 
 export const education = [
-    ...(resume.education as Edu[]).map((edu) => ({
+    ...published(resume.education as (Edu & Custom)[]).map((edu) => ({
         degree: [edu.studyType, edu.area].filter(Boolean).join(" en "),
         institution: edu.institution,
         period: period(edu.startDate, edu.endDate),
         extra: null as string | null,
     })),
-    ...(resume.certificates as Cert[]).map((cert) => ({
+    ...published(resume.certificates as (Cert & Custom)[]).map((cert) => ({
         degree: cert.name,
         institution: cert.issuer ?? "",
         period: year(cert.date),

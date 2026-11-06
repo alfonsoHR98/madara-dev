@@ -7,6 +7,7 @@ const projects = data.projects.map((project, index) => ({
     color: project.color ?? fallbackColors[index % fallbackColors.length],
     featured: index === 0,
     hasUrl: Boolean(project.url && project.url !== "#"),
+    linkLabel: /github\.com/.test(project.url) ? "Ver código" : "Ver sitio",
 }));
 const featured = projects.find((project) => project.featured);
 const rest = projects.filter((project) => !project.featured);
@@ -18,7 +19,6 @@ const rest = projects.filter((project) => !project.featured);
             <p class="app-label">Proyectos</p>
             <h2>Mi trabajo</h2>
         </div>
-        <span class="projects-count">{projects.length} builds activos</span>
     </div>
 
     {featured && (
@@ -34,7 +34,7 @@ const rest = projects.filter((project) => !project.featured);
             </div>
             <div class="project-links">
                 {featured.hasUrl ? (
-                    <a href={featured.url} target="_blank" rel="noopener noreferrer">Ver sitio</a>
+                    <a href={featured.url} target="_blank" rel="noopener noreferrer">{featured.linkLabel}</a>
                 ) : (
                     <span class="project-link-soon">Próximamente</span>
                 )}
@@ -42,10 +42,11 @@ const rest = projects.filter((project) => !project.featured);
         </article>
     )}
 
+    {rest.length > 0 && (
     <div class="projects-grid">
         {rest.map(p => (
             <article class="project-card" style={`--card-color: ${p.color}`}>
-                <span class="project-index">0{projects.indexOf(p) + 1}</span>
+                <span class="project-index">{String(projects.indexOf(p) + 1).padStart(2, "0")}</span>
                 <div class="project-info">
                     <h3>{p.name}</h3>
                     <p>{p.desc}</p>
@@ -55,7 +56,7 @@ const rest = projects.filter((project) => !project.featured);
                 </div>
                 <div class="project-links">
                     {p.hasUrl ? (
-                        <a href={p.url} target="_blank" rel="noopener noreferrer">Ver sitio</a>
+                        <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
                     ) : (
                         <span class="project-link-soon">Próximamente</span>
                     )}
@@ -63,4 +64,5 @@ const rest = projects.filter((project) => !project.featured);
             </article>
         ))}
     </div>
+    )}
 </section>

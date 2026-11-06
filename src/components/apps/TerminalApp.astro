@@ -81,7 +81,9 @@ const terminalData = {
             '<span class="term-accent">Contacto:</span>',
             `  GitHub   →  <span class="term-green">${personalInfo.github.replace(/^https?:\/\//, "")}</span>`,
             `  Email    →  <span class="term-green">${personalInfo.email}</span>`,
-            `  LinkedIn →  <span class="term-green">${personalInfo.linkedin.replace(/^https?:\/\//, "")}</span>`,
+            ...(personalInfo.linkedin
+                ? [`  LinkedIn →  <span class="term-green">${personalInfo.linkedin.replace(/^https?:\/\//, "")}</span>`]
+                : []),
         ],
         apps: () => [
             '<span class="term-accent">Apps:</span>',

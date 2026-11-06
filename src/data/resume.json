@@ -20,7 +20,12 @@
       {
         "network": "LinkedIn",
         "username": "tu-perfil",
-        "url": "https://linkedin.com/in/tu-perfil"
+        "url": "https://linkedin.com/in/tu-perfil",
+        "custom": {
+          "madaraOS": {
+            "draft": true
+          }
+        }
       }
     ],
     "custom": {
@@ -36,11 +41,12 @@
       "position": "Full Stack Developer",
       "location": "México",
       "startDate": "2023",
-      "highlights": [
-        "Desarrollo y mantenimiento de aplicaciones web con Next.js y TypeScript",
-        "Diseño e implementación de APIs REST con Node.js y PostgreSQL",
-        "Automatización de flujos de trabajo con n8n y servicios cloud"
-      ]
+      "highlights": ["Desarrollo y mantenimiento de aplicaciones web con Next.js y TypeScript", "Diseño e implementación de APIs REST con Node.js y PostgreSQL", "Automatización de flujos de trabajo con n8n y servicios cloud"],
+      "custom": {
+        "madaraOS": {
+          "draft": true
+        }
+      }
     },
     {
       "name": "Empresa Anterior",
@@ -48,11 +54,12 @@
       "location": "México",
       "startDate": "2021",
       "endDate": "2023",
-      "highlights": [
-        "Construcción de interfaces de usuario con React y Astro",
-        "Integración con bases de datos MongoDB y Supabase",
-        "Colaboración en proyectos de e-commerce y dashboards administrativos"
-      ]
+      "highlights": ["Construcción de interfaces de usuario con React y Astro", "Integración con bases de datos MongoDB y Supabase", "Colaboración en proyectos de e-commerce y dashboards administrativos"],
+      "custom": {
+        "madaraOS": {
+          "draft": true
+        }
+      }
     }
   ],
   "projects": [
@@ -60,29 +67,48 @@
       "name": "MadaraOS",
       "summary": "Portfolio personal con interfaz estilo sistema operativo, ventanas arrastrables y animaciones.",
       "keywords": ["Astro", "TypeScript", "CSS"],
-      "url": "",
-      "custom": { "madaraOS": { "color": "#4f9eff" } }
+      "url": "https://github.com/alfonsoHR98/madara-dev",
+      "custom": {
+        "madaraOS": {
+          "color": "#4f9eff"
+        }
+      }
     },
     {
       "name": "Proyecto 2",
       "summary": "Descripción breve del proyecto. Edítala en resume.json.",
       "keywords": ["Next.js", "Supabase", "TypeScript"],
       "url": "",
-      "custom": { "madaraOS": { "color": "#ea4b71" } }
+      "custom": {
+        "madaraOS": {
+          "color": "#ea4b71",
+          "draft": true
+        }
+      }
     },
     {
       "name": "Proyecto 3",
       "summary": "Descripción breve del proyecto. Edítala en resume.json.",
       "keywords": ["Node.js", "PostgreSQL", "AWS"],
       "url": "",
-      "custom": { "madaraOS": { "color": "#3ecf8e" } }
+      "custom": {
+        "madaraOS": {
+          "color": "#3ecf8e",
+          "draft": true
+        }
+      }
     },
     {
       "name": "Proyecto 4",
       "summary": "Descripción breve del proyecto. Edítala en resume.json.",
       "keywords": ["React", "MongoDB", "n8n"],
       "url": "",
-      "custom": { "madaraOS": { "color": "#ff9900" } }
+      "custom": {
+        "madaraOS": {
+          "color": "#ff9900",
+          "draft": true
+        }
+      }
     }
   ],
   "skills": [
@@ -107,26 +133,44 @@
     {
       "institution": "Tu Universidad o Instituto",
       "studyType": "Tu Carrera / Grado",
-      "area": ""
+      "area": "",
+      "custom": {
+        "madaraOS": {
+          "draft": true
+        }
+      }
     }
   ],
   "certificates": [
     {
       "name": "Curso o Certificación",
       "issuer": "Plataforma o Institución",
-      "url": ""
+      "url": "",
+      "custom": {
+        "madaraOS": {
+          "draft": true
+        }
+      }
     }
   ],
   "languages": [
     {
       "language": "Español",
       "fluency": "Nativo",
-      "custom": { "madaraOS": { "percentage": 100 } }
+      "custom": {
+        "madaraOS": {
+          "percentage": 100
+        }
+      }
     },
     {
       "language": "Inglés",
       "fluency": "Intermedio",
-      "custom": { "madaraOS": { "percentage": 65 } }
+      "custom": {
+        "madaraOS": {
+          "percentage": 65
+        }
+      }
     }
   ]
 }

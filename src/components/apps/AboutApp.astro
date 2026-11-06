@@ -28,7 +28,9 @@ const featuredProjects = projects.slice(0, 3);
 
             <div class="resume-socials">
                 <a href={personalInfo.github} target="_blank" rel="noopener noreferrer" class="resume-social-btn">GitHub</a>
-                <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="resume-social-btn">LinkedIn</a>
+                {personalInfo.linkedin && (
+                    <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer" class="resume-social-btn">LinkedIn</a>
+                )}
                 <button type="button" class="resume-social-btn resume-social-btn--primary" onclick="window.print()">Descargar CV</button>
             </div>
         </div>
@@ -40,6 +42,7 @@ const featuredProjects = projects.slice(0, 3);
         </aside>
     </div>
 
+    {experience.length > 0 && (<>
     <div class="resume-separator"></div>
 
     <div class="resume-section resume-section--featured">
@@ -62,11 +65,12 @@ const featuredProjects = projects.slice(0, 3);
             ))}
         </div>
     </div>
+    </>)}
 
     <div class="resume-separator"></div>
 
     <div class="resume-section">
-        <h3 class="resume-section-title">Proyectos destacados</h3>
+        <h3 class="resume-section-title">{featuredProjects.length > 1 ? "Proyectos destacados" : "Proyecto destacado"}</h3>
         <div class="resume-projects-grid">
             {featuredProjects.map((project) => {
                 const hasUrl = Boolean(project.url && project.url !== "#");
@@ -110,7 +114,8 @@ const featuredProjects = projects.slice(0, 3);
 
     <div class="resume-separator"></div>
 
-    <div class="resume-bottom-grid">
+    <div class={education.length > 0 ? "resume-bottom-grid" : undefined}>
+        {education.length > 0 && (
         <div class="resume-section">
             <h3 class="resume-section-title">Educación</h3>
             <div class="resume-education-list">
@@ -128,6 +133,7 @@ const featuredProjects = projects.slice(0, 3);
                 ))}
             </div>
         </div>
+        )}
 
         <div class="resume-section">
             <h3 class="resume-section-title">Idiomas</h3>

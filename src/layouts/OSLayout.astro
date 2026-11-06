@@ -1,5 +1,6 @@
 ---
 import "../styles/globals.css";
+import { personalInfo } from "../data/profile";
 const {
     title = "Alfonso Hernández | Full Stack Developer",
     description = "Portfolio de Alfonso Hernández, Full Stack Developer especializado en interfaces inmersivas, automatización y experiencias web modernas.",
@@ -24,11 +25,7 @@ const schema = {
                 "@type": "PostalAddress",
                 addressCountry: "MX",
             },
-            sameAs: [
-                "https://github.com/alfonsoHR98",
-                // TODO: reemplazar con la URL real de LinkedIn
-                "https://linkedin.com/in/tu-perfil",
-            ],
+            sameAs: [personalInfo.github, personalInfo.linkedin].filter(Boolean),
             knowsAbout: ["Astro", "React", "TypeScript", "Node.js", "PostgreSQL", "Automatización"],
         },
         {
