@@ -1,35 +1,54 @@
 {
-  "personalInfo": {
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
     "name": "Alfonso Hernández",
-    "title": "Full Stack Developer",
-    "alias": "@madara",
-    "summary": "Desarrollador full stack enfocado en construir experiencias web modernas, interfaces inmersivas y sistemas escalables. Apasionado por el diseño de producto y la automatización.",
-    "location": "México",
+    "label": "Full Stack Developer",
+    "image": "",
     "email": "contact@madara.dev",
-    "github": "https://github.com/alfonsoHR98",
-    "linkedin": "https://linkedin.com/in/tu-perfil",
-    "portfolio": "#",
-    "initials": "AH",
-    "avatarUrl": ""
+    "url": "https://madara.dev",
+    "summary": "Desarrollador full stack enfocado en construir experiencias web modernas, interfaces inmersivas y sistemas escalables. Apasionado por el diseño de producto y la automatización.",
+    "location": {
+      "region": "México",
+      "countryCode": "MX"
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "alfonsoHR98",
+        "url": "https://github.com/alfonsoHR98"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "tu-perfil",
+        "url": "https://linkedin.com/in/tu-perfil"
+      }
+    ],
+    "custom": {
+      "madaraOS": {
+        "alias": "@madara",
+        "initials": "AH"
+      }
+    }
   },
-  "experience": [
+  "work": [
     {
-      "role": "Full Stack Developer",
-      "company": "Tu Empresa Actual",
-      "period": "2023 - Presente",
+      "name": "Tu Empresa Actual",
+      "position": "Full Stack Developer",
       "location": "México",
-      "achievements": [
+      "startDate": "2023",
+      "highlights": [
         "Desarrollo y mantenimiento de aplicaciones web con Next.js y TypeScript",
         "Diseño e implementación de APIs REST con Node.js y PostgreSQL",
         "Automatización de flujos de trabajo con n8n y servicios cloud"
       ]
     },
     {
-      "role": "Desarrollador Web",
-      "company": "Empresa Anterior",
-      "period": "2021 - 2023",
+      "name": "Empresa Anterior",
+      "position": "Desarrollador Web",
       "location": "México",
-      "achievements": [
+      "startDate": "2021",
+      "endDate": "2023",
+      "highlights": [
         "Construcción de interfaces de usuario con React y Astro",
         "Integración con bases de datos MongoDB y Supabase",
         "Colaboración en proyectos de e-commerce y dashboards administrativos"
@@ -39,118 +58,75 @@
   "projects": [
     {
       "name": "MadaraOS",
-      "tech": [
-        "Astro",
-        "TypeScript",
-        "CSS"
-      ],
-      "desc": "Portfolio personal con interfaz estilo sistema operativo, ventanas arrastrables y animaciones.",
-      "url": "#",
-      "stars": null,
-      "color": "#4f9eff"
+      "summary": "Portfolio personal con interfaz estilo sistema operativo, ventanas arrastrables y animaciones.",
+      "keywords": ["Astro", "TypeScript", "CSS"],
+      "url": "",
+      "custom": { "madaraOS": { "color": "#4f9eff" } }
     },
     {
       "name": "Proyecto 2",
-      "tech": [
-        "Next.js",
-        "Supabase",
-        "TypeScript"
-      ],
-      "desc": "Descripción breve del proyecto. Edítala en resume.json.",
-      "url": "#",
-      "stars": null,
-      "color": "#ea4b71"
+      "summary": "Descripción breve del proyecto. Edítala en resume.json.",
+      "keywords": ["Next.js", "Supabase", "TypeScript"],
+      "url": "",
+      "custom": { "madaraOS": { "color": "#ea4b71" } }
     },
     {
       "name": "Proyecto 3",
-      "tech": [
-        "Node.js",
-        "PostgreSQL",
-        "AWS"
-      ],
-      "desc": "Descripción breve del proyecto. Edítala en resume.json.",
-      "url": "#",
-      "stars": null,
-      "color": "#3ecf8e"
+      "summary": "Descripción breve del proyecto. Edítala en resume.json.",
+      "keywords": ["Node.js", "PostgreSQL", "AWS"],
+      "url": "",
+      "custom": { "madaraOS": { "color": "#3ecf8e" } }
     },
     {
       "name": "Proyecto 4",
-      "tech": [
-        "React",
-        "MongoDB",
-        "n8n"
-      ],
-      "desc": "Descripción breve del proyecto. Edítala en resume.json.",
-      "url": "#",
-      "stars": null,
-      "color": "#ff9900"
+      "summary": "Descripción breve del proyecto. Edítala en resume.json.",
+      "keywords": ["React", "MongoDB", "n8n"],
+      "url": "",
+      "custom": { "madaraOS": { "color": "#ff9900" } }
     }
   ],
   "skills": [
     {
-      "category": "Frontend",
-      "items": [
-        "TypeScript",
-        "JavaScript",
-        "React",
-        "Next.js",
-        "Astro"
-      ]
+      "name": "Frontend",
+      "keywords": ["TypeScript", "JavaScript", "React", "Next.js", "Astro"]
     },
     {
-      "category": "Backend & DB",
-      "items": [
-        "Node.js",
-        "PostgreSQL",
-        "Supabase",
-        "MongoDB",
-        "MySQL"
-      ]
+      "name": "Backend & DB",
+      "keywords": ["Node.js", "PostgreSQL", "Supabase", "MongoDB", "MySQL"]
     },
     {
-      "category": "Cloud & DevOps",
-      "items": [
-        "AWS",
-        "Google Cloud",
-        "Docker",
-        "Git",
-        "Vercel"
-      ]
+      "name": "Cloud & DevOps",
+      "keywords": ["AWS", "Google Cloud", "Docker", "Git", "Vercel"]
     },
     {
-      "category": "Automatización",
-      "items": [
-        "n8n",
-        "Webhooks",
-        "APIs REST",
-        "GraphQL"
-      ]
+      "name": "Automatización",
+      "keywords": ["n8n", "Webhooks", "APIs REST", "GraphQL"]
     }
   ],
   "education": [
     {
-      "degree": "Tu Carrera / Grado",
       "institution": "Tu Universidad o Instituto",
-      "period": "20XX - 20XX",
-      "extra": null
-    },
+      "studyType": "Tu Carrera / Grado",
+      "area": ""
+    }
+  ],
+  "certificates": [
     {
-      "degree": "Curso o Certificación",
-      "institution": "Plataforma o Institución",
-      "period": "20XX",
-      "extra": "Certificado"
+      "name": "Curso o Certificación",
+      "issuer": "Plataforma o Institución",
+      "url": ""
     }
   ],
   "languages": [
     {
-      "lang": "Español",
-      "level": "Nativo",
-      "percentage": 100
+      "language": "Español",
+      "fluency": "Nativo",
+      "custom": { "madaraOS": { "percentage": 100 } }
     },
     {
-      "lang": "Inglés",
-      "level": "Intermedio",
-      "percentage": 65
+      "language": "Inglés",
+      "fluency": "Intermedio",
+      "custom": { "madaraOS": { "percentage": 65 } }
     }
   ]
 }

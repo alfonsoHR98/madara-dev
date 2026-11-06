@@ -1,0 +1,87 @@
+// Adaptador: convierte resume.json (formato JSON Resume, https://jsonresume.org/schema)
+// a la forma que consumen las apps de MadaraOS. Para cambiar contenido edita
+// resume.json; este archivo solo traduce campos.
+// Datos propios de MadaraOS (alias, colores, porcentajes) van en `custom.madaraOS`.
+import resume from "./resume.json";
+
+type Custom = { custom?: { madaraOS?: Record<string, unknown> } };
+const extra = <T>(item: Custom, key: string): T | undefined =>
+    item.custom?.madaraOS?.[key] as T | undefined;
+
+const year = (date?: string) => (date ? date.slice(0, 4) : "");
+const period = (start?: string, end?: string) => {
+    if (!start && !end) return "";
+    if (!start) return year(end);
+    return `${year(start)} - ${end ? year(end) : "Presente"}`;
+};
+
+const { basics } = resume;
+const profileUrl = (network: string) =>
+    basics.profiles.find((p) => p.network.toLowerCase() === network.toLowerCase())?.url ?? "";
+
+const initialsFrom = (name: string) =>
+    name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+
+const loc = basics.location as { city?: string; region?: string };
+
+export const personalInfo = {
+    name: basics.name,
+    title: basics.label,
+    alias: extra<string>(basics, "alias") ?? "",
+    summary: basics.summary,
+    location: [loc.city, loc.region].filter(Boolean).join(", "),
+    email: basics.email,
+    github: profileUrl("GitHub"),
+    linkedin: profileUrl("LinkedIn"),
+    portfolio: basics.url || "#",
+    initials: extra<string>(basics, "initials") ?? initialsFrom(basics.name),
+    avatarUrl: basics.image ?? "",
+};
+
+export const experience = resume.work.map((job) => ({
+    role: job.position,
+    company: job.name,
+    period: period(job.startDate, (job as { endDate?: string }).endDate),
+    location: job.location ?? "",
+    achievements: job.highlights ?? [],
+}));
+
+export const projects = resume.projects.map((project) => ({
+    name: project.name,
+    tech: project.keywords ?? [],
+    desc: project.summary ?? "",
+    url: project.url || "#",
+    stars: extra<number>(project, "stars") ?? null,
+    color: extra<string>(project, "color"),
+}));
+
+export const skills = resume.skills.map((group) => ({
+    category: group.name,
+    items: group.keywords ?? [],
+}));
+
+type Edu = { institution: string; studyType?: string; area?: string; startDate?: string; endDate?: string };
+type Cert = { name: string; issuer?: string; date?: string };
+
+export const education = [
+    ...(resume.education as Edu[]).map((edu) => ({
+        degree: [edu.studyType, edu.area].filter(Boolean).join(" en "),
+        institution: edu.institution,
+        period: period(edu.startDate, edu.endDate),
+        extra: null as string | null,
+    })),
+    ...(resume.certificates as Cert[]).map((cert) => ({
+        degree: cert.name,
+        institution: cert.issuer ?? "",
+        period: year(cert.date),
+        extra: "Certificado" as string | null,
+    })),
+];
+
+export const languages = resume.languages.map((lang) => ({
+    lang: lang.language,
+    level: lang.fluency,
+    percentage: extra<number>(lang, "percentage") ?? 0,
+}));
+
+export default { personalInfo, experience, projects, skills, education, languages };
