@@ -1,21 +1,22 @@
 # MadaraOS Portfolio
 
-Portafolio personal con estética de sistema operativo (inspiración macOS), construido con Astro + React.
+Portafolio personal con forma de escritorio en mosaico (inspirado en Omarchy/Hyprland, con identidad propia), construido con Astro.
 
 Incluye:
-- Menubar glass en la parte superior
-- Dock interactivo con efecto de magnificación
-- Ventanas arrastrables (About, Projects, Contact, Terminal)
-- Terminal interactiva con comando `neofetch`
-- Wallpaper estático personalizado
+- Ventanas en mosaico con espacios de trabajo, modo flotante y maximizar
+- Dashboard de inicio con perfil, stack, proyecto destacado y contacto
+- Lanzador con búsqueda (Alt + Espacio) y atajos con Alt
+- Cinco temas intercambiables (Madara, Tokyo Night, Gruvbox, Rosé Pine, Flexoki claro)
+- Terminal con `help`, `whoami`, `open <app>`, `theme <nombre>`
+- Vista móvil de una ventana a la vez con barra de apps abajo
 
 ## Stack
 
-- Astro 5
-- React 19
+- Astro
 - TypeScript
-- CSS custom (sin framework UI)
+- CSS propio (sin framework UI), JetBrains Mono autoalojada
 - Lucide Icons
+- Resend para el formulario de contacto
 
 ## Ejecutar en local
 
@@ -39,26 +40,29 @@ npm run preview  # preview local del build
 ```text
 src/
   components/
-    apps/          # apps renderizadas dentro de ventanas
-    shell/         # menubar, desktop, dock, wallpaper, start-menu
-    windows/       # frame base de ventana
+    apps/          # apps renderizadas dentro de ventanas (Home, About, Projects…)
+    shell/         # barra superior, barra móvil y lanzador
+    windows/       # marco base de ventana
+  data/
+    resume.json    # contenido (formato JSON Resume)
+    profile.ts     # adaptador para las apps
+    apps.ts        # registro único de apps y temas
   layouts/
     OSLayout.astro
   pages/
-    index.astro    # orquestación del shell + lógica de interacción
+    index.astro    # composición del shell + gestor de ventanas en mosaico
   styles/
-    globals.css
+    globals.css    # temas (tokens) y estilos
 public/
-  wallpapers/
-    back.png
+  fonts/           # JetBrains Mono (OFL)
 ```
 
 ## Personalización rápida
 
-- Fondo: reemplaza `public/wallpapers/back.png`
-- Dock y ventanas: estilos en `src/styles/globals.css`
+- Contenido: `src/data/resume.json` (quita `draft` de una entrada cuando el dato sea real)
+- Apps y temas: `src/data/apps.ts`
+- Colores de cada tema: bloques `[data-theme]` en `src/styles/globals.css`
 - Comandos de terminal: `src/components/apps/TerminalApp.astro`
-- Apps y contenido: `src/components/apps/*`
 
 ## Objetivo del proyecto
 

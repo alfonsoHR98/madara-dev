@@ -1,6 +1,9 @@
 ---
 import "../styles/globals.css";
 import { personalInfo } from "../data/profile";
+import { THEMES } from "../data/apps";
+
+const themeIds = THEMES.map((t) => t.id);
 const {
     title = "Alfonso Hernández | Full Stack Developer",
     description = "Portfolio de Alfonso Hernández, Full Stack Developer especializado en interfaces inmersivas, automatización y experiencias web modernas.",
@@ -49,7 +52,7 @@ const schema = {
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta name="theme-color" content="#0f0f10" />
+        <meta name="theme-color" content="#12161a" />
         {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -68,15 +71,17 @@ const schema = {
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:image" content={imageUrl} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
         <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-        <script is:inline>
+        <script is:inline define:vars={{ themeIds }}>
             (function () {
+                // Tema guardado por el visitante; se aplica antes del primer pintado.
+                try {
+                    var saved = localStorage.getItem("madara:theme");
+                    document.documentElement.dataset.theme = themeIds.indexOf(saved) >= 0 ? saved : "madara";
+                } catch (e) {
+                    document.documentElement.dataset.theme = "madara";
+                }
                 try {
                     if (
                         matchMedia("(prefers-reduced-motion: reduce)").matches ||
@@ -93,8 +98,8 @@ const schema = {
     <body>
         <a href="#main-content" class="skip-link">Saltar al contenido</a>
         <div id="boot-screen" aria-hidden="true">
-            <div class="boot-logo"><span class="boot-prompt">&gt;</span>M<span class="boot-cursor"></span></div>
-            <p class="boot-status">MadaraOS v1.0 — iniciando sistema…</p>
+            <div class="boot-logo"><span class="brand-mark">&gt;M<span class="brand-cursor"></span></span></div>
+            <p class="boot-status">madaraos · iniciando sesión</p>
             <div class="boot-bar"><div class="boot-bar-fill"></div></div>
         </div>
         <div class="os-shell">

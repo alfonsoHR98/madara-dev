@@ -1,19 +1,22 @@
 ---
 import data from "../../data/profile";
+import { APPS, THEMES } from "../../data/apps";
 
 const terminalData = {
     personalInfo: data.personalInfo,
     projects: data.projects,
     skills: data.skills,
+    apps: APPS,
+    themes: THEMES,
 };
 ---
 
 <div class="terminal-app">
     <div class="terminal-output" id="terminal-output" aria-live="polite" aria-label="Salida de terminal"></div>
     <div class="terminal-input-row">
-        <span class="terminal-prompt">madara@os:~$</span>
+        <span class="terminal-prompt"><span class="prompt-user">madara</span> ~</span>
         <div class="terminal-input-wrap">
-            <input type="text" id="terminal-input" class="terminal-input" aria-label="Comando de terminal" autocomplete="off" spellcheck="false" autofocus />
+            <input type="text" id="terminal-input" class="terminal-input" aria-label="Comando de terminal" autocomplete="off" spellcheck="false" data-autofocus />
             <span class="terminal-fake" aria-hidden="true"><span class="terminal-mirror" id="terminal-mirror"></span><span class="terminal-cursor"></span></span>
         </div>
     </div>
@@ -25,8 +28,14 @@ const terminalData = {
     const output = document.getElementById("terminal-output")!;
     const input = document.getElementById("terminal-input") as HTMLInputElement;
     const dataEl = document.getElementById("terminal-data");
-    const terminalData = dataEl?.textContent ? JSON.parse(dataEl.textContent) : { personalInfo: {}, projects: [], skills: [] };
+    const terminalData = dataEl?.textContent
+        ? JSON.parse(dataEl.textContent)
+        : { personalInfo: {}, projects: [], skills: [], apps: [], themes: [] };
     const { personalInfo, projects, skills } = terminalData;
+    const apps: { id: string; slug: string; label: string; hint: string }[] = terminalData.apps;
+    const themes: { id: string; label: string }[] = terminalData.themes;
+    const currentThemeLabel = () =>
+        themes.find((t) => t.id === document.documentElement.dataset.theme)?.label ?? "Madara";
 
     const history: string[] = [];
     let historyIndex = -1;
@@ -39,7 +48,7 @@ const terminalData = {
             '<span class="term-neofetch-art">   |   /  .--.  \\   |</span> <span class="term-neofetch-key">Shell:</span> <span class="term-neofetch-value">MadaraShell</span>',
             '<span class="term-neofetch-art">   |  |  ( () )  |  |</span> <span class="term-neofetch-key">Stack:</span> <span class="term-neofetch-value">Astro · TypeScript</span>',
             '<span class="term-neofetch-art">   |   \\  \'--\'  /   |</span> <span class="term-neofetch-key">Cloud:</span> <span class="term-neofetch-value">Vercel · Resend</span>',
-            '<span class="term-neofetch-art">    \\   \'.____.\'   /</span> <span class="term-neofetch-key">Theme:</span> <span class="term-neofetch-value">Dark Glass</span>',
+            `<span class="term-neofetch-art">    \\   '.____.'   /</span> <span class="term-neofetch-key">Theme:</span> <span class="term-neofetch-value">${currentThemeLabel()}</span>`,
             '<span class="term-neofetch-art">     \'-.        .-\'</span> <span class="term-neofetch-key">CPU:</span>   <span class="term-neofetch-value">Full Stack</span>',
             '<span class="term-neofetch-art">        \'-.__.-\'</span>',
         ];
@@ -54,12 +63,13 @@ const terminalData = {
             '  <span class="term-green">contact</span>      — Cómo contactarme',
             '  <span class="term-green">apps</span>         — Lista de apps del escritorio',
             '  <span class="term-green">shortcuts</span>    — Atajos de teclado',
-            '  <span class="term-green">open &lt;app&gt;</span>   — Abre una ventana (about, projects, contact, browser, snake)',
+            `  <span class="term-green">open &lt;app&gt;</span>   — Abre una ventana (${apps.map((a) => a.slug).join(", ")})`,
+            '  <span class="term-green">theme</span>        — Lista los temas; <span class="term-green">theme &lt;nombre&gt;</span> lo aplica',
             '  <span class="term-green">date</span>         — Fecha y hora actual',
             '  <span class="term-green">neofetch</span>     — Info del sistema',
             '  <span class="term-green">history</span>      — Historial de comandos',
             '  <span class="term-green">clear</span>        — Limpiar terminal',
-            '  <span class="term-green">exit</span>         — Minimizar la terminal',
+            '  <span class="term-green">exit</span>         — Cerrar la terminal',
         ],
         whoami: () => [
             `<span class="term-accent">${personalInfo.name}</span> <span class="term-muted">(${personalInfo.alias})</span>`,
@@ -87,20 +97,24 @@ const terminalData = {
         ],
         apps: () => [
             '<span class="term-accent">Apps:</span>',
-            '  about     — Perfil y CV',
-            '  projects  — Proyectos destacados',
-            '  contact   — Formas de contacto',
-            '  browser   — Navegador integrado',
-            '  snake     — <span class="term-green">Snake game</span>',
+            ...apps.map((a) => `  <span class="term-green">${a.slug.padEnd(9)}</span> — ${a.hint}`),
+        ],
+        theme: () => [
+            '<span class="term-accent">Temas:</span>',
+            ...themes.map((t) => `  <span class="term-green">${t.id.padEnd(12)}</span> ${t.label}${t.label === currentThemeLabel() ? ' <span class="term-muted">(actual)</span>' : ""}`),
+            '',
+            'Usa <span class="term-accent">theme &lt;nombre&gt;</span> o <span class="term-accent">Alt + T</span>.',
         ],
         shortcuts: () => [
-            '<span class="term-accent">Atajos OS:</span>',
-            '  Ctrl/Cmd + K       — Abrir/cerrar inicio',
-            '  Ctrl/Cmd + 1..5    — Abrir app rápida',
-            '  Ctrl/Cmd + M       — Minimizar ventana enfocada',
-            '  Ctrl/Cmd + W       — Cerrar ventana enfocada',
-            '  Ctrl/Cmd + ←/→     — Snap lateral',
-            '  Escape             — Cerrar menú inicio',
+            '<span class="term-accent">Atajos (Alt + tecla):</span>',
+            '  Alt + Espacio      — Lanzador de apps y temas',
+            '  Alt + 1..3         — Cambiar de espacio de trabajo',
+            '  Alt + Enter        — Abrir la terminal',
+            '  Alt + ←/→          — Enfocar la ventana anterior/siguiente',
+            '  Alt + F            — Ventana flotante / en mosaico',
+            '  Alt + M            — Maximizar / restaurar',
+            '  Alt + Q            — Cerrar la ventana enfocada',
+            '  Alt + T            — Siguiente tema',
         ],
         date: () => [
             new Date().toLocaleString("es-MX", {
@@ -115,13 +129,11 @@ const terminalData = {
             return [...history].reverse().map((entry, index) => `  ${String(index + 1).padStart(3)}  ${entry}`);
         },
         sudo: () => [
-            '<span class="term-red">madara is not in the sudoers file.</span> This incident will be reported.',
+            '<span class="term-red">madara no está en el archivo sudoers.</span> Este incidente será reportado.',
         ],
         exit: () => {
             setTimeout(() => {
-                document.getElementById("window-terminal")
-                    ?.querySelector<HTMLElement>('[aria-label="Minimizar"]')
-                    ?.click();
+                document.dispatchEvent(new CustomEvent("madara:close-app", { detail: { id: "window-terminal" } }));
             }, 150);
             return ['<span class="term-muted">logout</span>'];
         },
@@ -135,7 +147,7 @@ const terminalData = {
         if (isCommand) {
             const row = document.createElement("div");
             row.className = "terminal-line";
-            row.innerHTML = `<span class="terminal-prompt">madara@os:~$</span> <span class="term-white">${cmd}</span>`;
+            row.innerHTML = `<span class="terminal-prompt"><span class="prompt-user">madara</span> ~</span> <span class="term-white">${escapeHtml(cmd)}</span>`;
             output.appendChild(row);
         }
 
@@ -149,20 +161,26 @@ const terminalData = {
         output.scrollTop = output.scrollHeight;
     }
 
+    function escapeHtml(text: string) {
+        return text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+    }
+
     function handleOpen(arg: string) {
-        const map: Record<string, string> = {
-            about: "window-about",
-            projects: "window-projects",
-            contact: "window-contact",
-            browser: "window-browser",
-            snake: "window-snake",
-        };
-        const id = map[arg];
-        if (id) {
-            document.dispatchEvent(new CustomEvent("madara:open-app", { detail: { id } }));
-            return [`Abriendo <span class="term-green">${arg}</span>...`];
+        const app = apps.find((a) => a.slug === arg);
+        if (app) {
+            document.dispatchEvent(new CustomEvent("madara:open-app", { detail: { id: app.id } }));
+            return [`Abriendo <span class="term-green">${app.slug}</span>...`];
         }
-        return [`<span class="term-red">Error:</span> app desconocida. Opciones: about, projects, contact, browser`];
+        return [`<span class="term-red">Error:</span> app desconocida. Opciones: ${apps.map((a) => a.slug).join(", ")}`];
+    }
+
+    function handleTheme(arg: string) {
+        const theme = themes.find((t) => t.id === arg);
+        if (!theme) {
+            return [`<span class="term-red">Error:</span> tema desconocido. Opciones: ${themes.map((t) => t.id).join(", ")}`];
+        }
+        document.dispatchEvent(new CustomEvent("madara:set-theme", { detail: { id: theme.id } }));
+        return [`Tema <span class="term-green">${theme.label}</span> aplicado.`];
     }
 
     function run(raw: string) {
@@ -177,11 +195,13 @@ const terminalData = {
 
         if (cmd === "open") {
             print(handleOpen(args[0] ?? ""));
+        } else if (cmd === "theme" && args[0]) {
+            print(handleTheme(args[0]));
         } else if (COMMANDS[cmd]) {
             const result = COMMANDS[cmd]();
             if (result.length > 0) print(result);
         } else {
-            print([`<span class="term-red">comando no encontrado:</span> ${cmd} — escribe <span class="term-accent">help</span>`]);
+            print([`<span class="term-red">comando no encontrado:</span> ${escapeHtml(cmd)} — escribe <span class="term-accent">help</span>`]);
         }
 
         print(["&nbsp;"]);
@@ -223,17 +243,17 @@ const terminalData = {
         '<span class="term-muted">Escribe <span class="term-accent">help</span> para ver los comandos disponibles.</span>',
         '&nbsp;',
     ];
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-        print(introLines);
-    } else {
-        // La ventana de terminal se abre al final de la secuencia de arranque (ver index.astro)
-        const bootSkipped = document.documentElement.classList.contains("boot-skip");
-        const introDelay = bootSkipped ? 1100 : 2550;
-        introLines.forEach((line, index) => {
-            setTimeout(() => print([line]), introDelay + index * 45);
-        });
-    }
+    // La intro se imprime la primera vez que se abre la ventana (ver index.astro).
+    let introShown = false;
+    document.addEventListener("madara:opened", (e) => {
+        if (introShown || (e as CustomEvent<{ id?: string }>).detail?.id !== "window-terminal") return;
+        introShown = true;
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            print(introLines);
+        } else {
+            introLines.forEach((line, index) => setTimeout(() => print([line]), 120 + index * 40));
+        }
+    });
 
     // Focus al hacer clic en cualquier parte de la terminal
     document.querySelector(".terminal-app")?.addEventListener("click", () => input.focus());

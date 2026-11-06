@@ -1,0 +1,140 @@
+---
+import { Search } from "@lucide/astro";
+import { APPS, THEMES } from "../../data/apps";
+---
+
+<dialog class="launcher" id="launcher" aria-label="Lanzador de apps">
+    <div class="launcher-search">
+        <Search size={15} aria-hidden="true" />
+        <input
+            type="text"
+            id="launcher-input"
+            placeholder="Buscar app o tema…"
+            autocomplete="off"
+            spellcheck="false"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="launcher-list"
+            aria-autocomplete="list"
+            aria-label="Buscar app o tema"
+        />
+    </div>
+    <ul class="launcher-list" id="launcher-list" role="listbox" aria-label="Resultados">
+        <li class="launcher-group" role="presentation">apps</li>
+        {APPS.map((app) => (
+            <li role="option" class="launcher-item" id={`launch-${app.slug}`} data-kind="app" data-value={app.id} data-search={`${app.slug} ${app.label} ${app.hint}`.toLowerCase()} aria-selected="false">
+                <span class="launcher-item-label">{app.label}</span>
+                <span class="launcher-item-hint">{app.hint}</span>
+            </li>
+        ))}
+        <li class="launcher-group" role="presentation">temas</li>
+        {THEMES.map((theme) => (
+            <li role="option" class="launcher-item" id={`launch-theme-${theme.id}`} data-kind="theme" data-value={theme.id} data-search={`tema theme ${theme.id} ${theme.label}`.toLowerCase()} aria-selected="false">
+                <span class="launcher-item-label">{theme.label}</span>
+                <span class="launcher-item-hint" data-theme-current={theme.id}>tema</span>
+            </li>
+        ))}
+        <li class="launcher-empty" id="launcher-empty" role="presentation" hidden>Sin resultados. Prueba con "contacto" o "tema".</li>
+    </ul>
+    <p class="launcher-footer"><kbd>↑</kbd><kbd>↓</kbd> elegir · <kbd>Enter</kbd> abrir · <kbd>Esc</kbd> cerrar</p>
+</dialog>
+
+<script>
+    const dialog = document.getElementById("launcher") as HTMLDialogElement;
+    const input = document.getElementById("launcher-input") as HTMLInputElement;
+    const items = Array.from(dialog.querySelectorAll<HTMLLIElement>(".launcher-item"));
+    const groups = Array.from(dialog.querySelectorAll<HTMLLIElement>(".launcher-group"));
+    const empty = document.getElementById("launcher-empty")!;
+    const triggers = ["launcher-btn", "mobile-launcher-btn"].map((id) => document.getElementById(id));
+    let active = 0;
+
+    const visible = () => items.filter((item) => !item.hidden);
+
+    function highlight(index: number) {
+        const list = visible();
+        if (!list.length) {
+            input.removeAttribute("aria-activedescendant");
+            return;
+        }
+        active = (index + list.length) % list.length;
+        items.forEach((item) => item.setAttribute("aria-selected", "false"));
+        const current = list[active];
+        current.setAttribute("aria-selected", "true");
+        input.setAttribute("aria-activedescendant", current.id);
+        current.scrollIntoView({ block: "nearest" });
+    }
+
+    function filter() {
+        const q = input.value.trim().toLowerCase();
+        items.forEach((item) => {
+            item.hidden = q !== "" && !item.dataset.search!.includes(q);
+        });
+        groups.forEach((group) => {
+            let next = group.nextElementSibling as HTMLElement | null;
+            let any = false;
+            while (next && next.classList.contains("launcher-item")) {
+                if (!next.hidden) any = true;
+                next = next.nextElementSibling as HTMLElement | null;
+            }
+            group.hidden = !any;
+        });
+        empty.hidden = visible().length > 0;
+        highlight(0);
+    }
+
+    function setExpanded(open: boolean) {
+        triggers.forEach((t) => t?.setAttribute("aria-expanded", String(open)));
+    }
+
+    function open() {
+        if (dialog.open) return;
+        input.value = "";
+        filter();
+        const current = document.documentElement.dataset.theme;
+        dialog.querySelectorAll<HTMLElement>("[data-theme-current]").forEach((hint) => {
+            hint.textContent = hint.dataset.themeCurrent === current ? "tema · actual" : "tema";
+        });
+        dialog.showModal();
+        setExpanded(true);
+        input.focus();
+    }
+
+    function close() {
+        if (dialog.open) dialog.close();
+    }
+
+    function choose(item: HTMLLIElement | undefined) {
+        if (!item) return;
+        close();
+        if (item.dataset.kind === "theme") {
+            document.dispatchEvent(new CustomEvent("madara:set-theme", { detail: { id: item.dataset.value } }));
+        } else {
+            document.dispatchEvent(new CustomEvent("madara:open-app", { detail: { id: item.dataset.value } }));
+        }
+    }
+
+    dialog.addEventListener("close", () => setExpanded(false));
+    // Clic fuera de la caja cierra el lanzador.
+    dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) close();
+    });
+    input.addEventListener("input", filter);
+    input.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            highlight(active + 1);
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            highlight(active - 1);
+        } else if (e.key === "Enter") {
+            e.preventDefault();
+            choose(visible()[active]);
+        }
+    });
+    items.forEach((item) => {
+        item.addEventListener("click", () => choose(item));
+        item.addEventListener("mousemove", () => highlight(visible().indexOf(item)));
+    });
+    triggers.forEach((t) => t?.addEventListener("click", () => (dialog.open ? close() : open())));
+    document.addEventListener("madara:launcher", open);
+</script>

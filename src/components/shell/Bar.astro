@@ -1,0 +1,50 @@
+---
+import { Palette } from "@lucide/astro";
+---
+
+<header class="bar" id="bar">
+    <div class="bar-left">
+        <button type="button" class="bar-brand" id="launcher-btn" aria-label="Abrir lanzador de apps" aria-controls="launcher" aria-expanded="false" title="Lanzador (Alt+Espacio)">
+            <span class="brand-mark" aria-hidden="true">&gt;M<span class="brand-cursor"></span></span>
+        </button>
+        <nav class="bar-workspaces" aria-label="Espacios de trabajo">
+            {[1, 2, 3].map((n) => (
+                <button type="button" class="ws-btn" data-ws={n - 1} aria-label={`Espacio ${n}`} title={`Espacio ${n} (Alt+${n})`}>{n}</button>
+            ))}
+        </nav>
+        <span class="bar-focused" id="bar-focused" aria-live="polite"></span>
+    </div>
+    <div class="bar-right">
+        <button type="button" class="bar-theme" id="theme-btn" title="Cambiar tema (Alt+T)">
+            <Palette size={13} aria-hidden="true" />
+            <span id="theme-name">Madara</span>
+        </button>
+        <time class="bar-clock" id="bar-clock"></time>
+    </div>
+</header>
+
+<nav class="mobile-dock" id="mobile-dock" aria-label="Ventanas abiertas">
+    <button type="button" class="mobile-dock-launcher" id="mobile-launcher-btn" aria-label="Abrir lanzador de apps" aria-controls="launcher">
+        <span class="brand-mark" aria-hidden="true">&gt;M</span>
+    </button>
+    <div class="mobile-dock-tabs" id="mobile-dock-tabs"></div>
+</nav>
+
+<script>
+    const clock = document.getElementById("bar-clock");
+    function tick() {
+        if (!clock) return;
+        const now = new Date();
+        clock.textContent = now.toLocaleString("es-MX", {
+            weekday: "short",
+            day: "numeric",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit",
+        });
+        clock.setAttribute("datetime", now.toISOString());
+        // Re-sincroniza al inicio del siguiente minuto: no hace falta actualizar cada segundo.
+        setTimeout(tick, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()));
+    }
+    tick();
+</script>

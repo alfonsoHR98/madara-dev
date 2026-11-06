@@ -1,4 +1,6 @@
 ---
+import { Maximize2, PictureInPicture2, X } from "@lucide/astro";
+
 interface Props {
     title: string;
     id: string;
@@ -6,17 +8,26 @@ interface Props {
 const { title, id } = Astro.props;
 ---
 
-<article class="window" id={id} aria-label={title} aria-hidden="true">
+<!--
+    Ventana en mosaico. Los aria-label "Flotar", "Maximizar" y "Cerrar" los usa
+    el script de src/pages/index.astro para conectar los controles.
+-->
+<article class="window" id={id} aria-label={title} aria-hidden="true" tabindex="-1">
     <header class="window-titlebar">
+        <span class="window-title">{title}</span>
         <div class="window-controls">
-            <button type="button" class="btn-close" aria-label="Cerrar"></button>
-            <button type="button" class="btn-minimize" aria-label="Minimizar"></button>
-            <button type="button" class="btn-maximize" aria-label="Maximizar"></button>
+            <button type="button" class="window-btn" aria-label="Flotar" title="Flotar (Alt+F)">
+                <PictureInPicture2 size={13} aria-hidden="true" />
+            </button>
+            <button type="button" class="window-btn" aria-label="Maximizar" title="Maximizar (Alt+M)" aria-pressed="false">
+                <Maximize2 size={13} aria-hidden="true" />
+            </button>
+            <button type="button" class="window-btn window-btn--close" aria-label="Cerrar" title="Cerrar (Alt+Q)">
+                <X size={13} aria-hidden="true" />
+            </button>
         </div>
-        <div class="window-title">{title}</div>
     </header>
     <div class="window-content">
         <slot />
     </div>
-    <button type="button" class="window-resize-handle" aria-label="Redimensionar ventana"></button>
 </article>

@@ -23,26 +23,30 @@ La visita tiene éxito cuando el cliente:
 
 ## Positioning
 
-El propio sitio funciona como demostración de oficio: un escritorio con ventanas, dock, terminal y un juego hechos a mano en Astro y CSS sin framework de UI. El cliente ve la capacidad técnica de primera mano en lugar de solo leer sobre ella. (Tomado del objetivo del README; no lo confirmó una entrevista.)
+El propio sitio funciona como demostración de oficio: un escritorio de desarrollador en mosaico, manejable con teclado, hecho a mano en Astro y CSS sin framework de UI. Tiene espacios de trabajo, lanzador, terminal, temas intercambiables y un juego. El cliente ve la capacidad técnica de primera mano en lugar de solo leer sobre ella. (Tomado del objetivo del README; no lo confirmó una entrevista.)
 
 ## Operating Context
 
-- Se usa en escritorio y en móvil. El shell adapta su layout y las ventanas usan container queries.
-- La terminal acepta comandos como `neofetch` y `open <app>`. Hay atajos de teclado tipo SO.
+- Se usa en escritorio y en móvil. En escritorio, las ventanas se reparten en mosaico; en móvil se ve una ventana a la vez, con una barra de apps abajo. Las apps usan container queries.
+- La terminal acepta comandos como `neofetch`, `open <app>` y `theme <nombre>`. Los atajos usan Alt, porque el navegador no deja usar Super.
 - El contacto sale por un formulario que envía correo con Resend desde `src/pages/api/contact.ts`.
 
 ## Capabilities and Constraints
 
-- Apps actuales: About (CV), Projects, Contact, Terminal, Browser y Snake.
+- Apps actuales: Inicio (dashboard), About (CV), Projects, Contact, Terminal, Browser y Snake. El registro único está en `src/data/apps.ts`.
 - Todo el contenido personal sale de `src/data/resume.json` en formato [JSON Resume](https://jsonresume.org/schema). `src/data/profile.ts` lo adapta para las apps. Se editan datos ahí, no en los componentes.
 - El texto de la interfaz está en español.
-- Los controles de ventana dependen de los `aria-label` en español (`Cerrar`, `Minimizar`, `Maximizar`).
+- Los controles de ventana dependen de los `aria-label` en español (`Flotar`, `Maximizar`, `Cerrar`).
 - Se despliega en Vercel con Astro (adaptador `@astrojs/vercel`).
 
 ## Brand Commitments
 
 - Nombre: Alfonso Hernández. Alias: @madara. Dominio: madara.dev. Producto: MadaraOS.
-- Metáfora central: un sistema operativo de escritorio, con menubar, dock, ventanas, terminal y wallpaper propio en `public/wallpapers/back.png`.
+- Metáfora central (desde 2026-11-06): un escritorio de desarrollador en mosaico inspirado en Omarchy/Hyprland, con identidad propia. Sus piezas son la barra superior, el lanzador, las ventanas con título en el borde, la terminal y los temas.
+- Tipografía: JetBrains Mono, autoalojada.
+- Marca: `>M` con cursor de bloque.
+- No se copian el nombre, el logo ni los comandos de Omarchy.
+- El wallpaper `public/wallpapers/back.png` ya no se usa en el sitio.
 
 ## Evidence on Hand
 

@@ -1,0 +1,113 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import data from "../../data/profile";
+import { APPS } from "../../data/apps";
+
+const { personalInfo, projects, skills, languages } = data;
+const featured = projects[0];
+const featuredHasUrl = Boolean(featured?.url && featured.url !== "#");
+const menu = APPS.filter((app) => app.id !== "window-home");
+---
+
+<div class="home">
+    <section class="panel home-menu" aria-labelledby="home-menu-title">
+        <p class="panel-title" id="home-menu-title">apps</p>
+        <ul class="home-menu-list">
+            {menu.map((app) => (
+                <li>
+                    <button type="button" class="home-menu-item" data-open={app.id}>
+                        <span>{app.label}</span>
+                        <span class="home-menu-hint">{app.hint}</span>
+                    </button>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section class="panel home-hero" aria-labelledby="home-name">
+        <p class="panel-title" aria-hidden="true">madara</p>
+        <div class="home-hero-body">
+            <p class="home-mark" aria-hidden="true">&gt;M<span class="brand-cursor"></span></p>
+            <h2 class="home-name" id="home-name">{personalInfo.name}</h2>
+            <p class="home-role">{personalInfo.title} <span class="home-alias">{personalInfo.alias}</span></p>
+            <p class="home-summary">{personalInfo.summary}</p>
+            <div class="home-actions">
+                <button type="button" class="btn btn--primary" data-open="window-contact">Contactar</button>
+                <button type="button" class="btn" data-open="window-projects">Ver proyectos</button>
+            </div>
+        </div>
+    </section>
+
+    {featured && (
+        <section class="panel home-project" aria-labelledby="home-project-title">
+            <p class="panel-title" aria-hidden="true">proyecto</p>
+            <h3 class="home-project-name" id="home-project-title">{featured.name}</h3>
+            <p class="home-project-desc">{featured.desc}</p>
+            <p class="home-tags">{featured.tech.map((tech) => <span class="tag">{tech}</span>)}</p>
+            {featuredHasUrl && (
+                <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">
+                    {/github\.com/.test(featured.url) ? "Ver código" : "Ver sitio"}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+            )}
+        </section>
+    )}
+
+    <section class="panel home-stack" aria-labelledby="home-stack-title">
+        <p class="panel-title" id="home-stack-title">stack</p>
+        <dl class="kv">
+            {skills.map((group) => (
+                <div class="kv-row">
+                    <dt>{group.category}</dt>
+                    <dd>{group.items.join(" · ")}</dd>
+                </div>
+            ))}
+        </dl>
+    </section>
+
+    <section class="panel home-status" aria-labelledby="home-status-title">
+        <p class="panel-title" id="home-status-title">estado</p>
+        <dl class="kv">
+            <div class="kv-row">
+                <dt>disponible</dt>
+                <dd class="is-accent">Proyectos seleccionados</dd>
+            </div>
+            <div class="kv-row">
+                <dt>ubicación</dt>
+                <dd>{personalInfo.location}</dd>
+            </div>
+            {personalInfo.timezone && (
+                <div class="kv-row">
+                    <dt>hora local</dt>
+                    <dd><time id="home-local-time" data-timezone={personalInfo.timezone}>--:--</time></dd>
+                </div>
+            )}
+            <div class="kv-row">
+                <dt>idiomas</dt>
+                <dd>{languages.map((l) => `${l.lang} (${l.level.toLowerCase()})`).join(" · ")}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <button type="button" class="home-prompt" data-open="window-terminal">
+        <span class="prompt-user">madara</span> <span class="muted">~</span>
+        <span class="home-prompt-caret" aria-hidden="true"></span>
+        <span class="home-prompt-hint">abrir terminal · Alt+Enter</span>
+    </button>
+</div>
+
+<script>
+    const timeEl = document.getElementById("home-local-time");
+    const timeZone = timeEl?.dataset.timezone;
+    function tickLocal() {
+        if (!timeEl || !timeZone) return;
+        const now = new Date();
+        timeEl.textContent = now.toLocaleTimeString("es-MX", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone,
+        });
+        setTimeout(tickLocal, 60_000 - (now.getSeconds() * 1000 + now.getMilliseconds()));
+    }
+    tickLocal();
+</script>

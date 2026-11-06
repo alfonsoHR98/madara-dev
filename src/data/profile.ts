@@ -40,6 +40,9 @@ export const personalInfo = {
     portfolio: basics.url || "#",
     initials: extra<string>(basics, "initials") ?? initialsFrom(basics.name),
     avatarUrl: basics.image ?? "",
+    // Zona horaria IANA (p. ej. "America/Mexico_City") en custom.madaraOS.timezone;
+    // sin ella, el dashboard no muestra la hora local.
+    timezone: extra<string>(basics, "timezone") ?? "",
 };
 
 export const experience = published(resume.work as (typeof resume.work[number] & Custom)[]).map((job) => ({

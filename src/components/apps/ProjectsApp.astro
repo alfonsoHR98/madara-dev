@@ -1,10 +1,8 @@
 ---
 import data from "../../data/profile";
 
-const fallbackColors = ["#4f9eff", "#ea4b71", "#3ecf8e", "#ff9900"];
 const projects = data.projects.map((project, index) => ({
     ...project,
-    color: project.color ?? fallbackColors[index % fallbackColors.length],
     featured: index === 0,
     hasUrl: Boolean(project.url && project.url !== "#"),
     linkLabel: /github\.com/.test(project.url) ? "Ver código" : "Ver sitio",
@@ -15,16 +13,11 @@ const rest = projects.filter((project) => !project.featured);
 
 <section class="projects-panel">
     <div class="projects-header">
-        <div>
-            <p class="app-label">Proyectos</p>
-            <h2>Mi trabajo</h2>
-        </div>
+        <h2>Mi trabajo</h2>
     </div>
 
     {featured && (
-        <article class="project-card project-featured" style={`--card-color: ${featured.color}`}>
-            <div class="project-orb" aria-hidden="true"></div>
-            <div class="featured-badge">Destacado</div>
+        <article class="project-card project-featured">
             <div class="project-featured-body">
                 <h3>{featured.name}</h3>
                 <p>{featured.desc}</p>
@@ -45,7 +38,7 @@ const rest = projects.filter((project) => !project.featured);
     {rest.length > 0 && (
     <div class="projects-grid">
         {rest.map(p => (
-            <article class="project-card" style={`--card-color: ${p.color}`}>
+            <article class="project-card">
                 <span class="project-index">{String(projects.indexOf(p) + 1).padStart(2, "0")}</span>
                 <div class="project-info">
                     <h3>{p.name}</h3>
