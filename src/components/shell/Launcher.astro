@@ -1,6 +1,12 @@
 ---
 import { Search } from "@lucide/astro";
 import { APPS, THEMES } from "../../data/apps";
+import { projects } from "../../data/profile";
+
+// Términos extra de búsqueda: escribir el nombre de un proyecto lleva a Proyectos.
+const extraSearch: Record<string, string> = {
+    "window-projects": projects.map((p) => `${p.name} ${p.tech.join(" ")}`).join(" "),
+};
 ---
 
 <dialog class="launcher" id="launcher" aria-label="Lanzador de apps">
@@ -9,20 +15,20 @@ import { APPS, THEMES } from "../../data/apps";
         <input
             type="text"
             id="launcher-input"
-            placeholder="Buscar app o tema…"
+            placeholder="Buscar app, proyecto o tema…"
             autocomplete="off"
             spellcheck="false"
             role="combobox"
             aria-expanded="true"
             aria-controls="launcher-list"
             aria-autocomplete="list"
-            aria-label="Buscar app o tema"
+            aria-label="Buscar app, proyecto o tema"
         />
     </div>
     <ul class="launcher-list" id="launcher-list" role="listbox" aria-label="Resultados">
         <li class="launcher-group" role="presentation">apps</li>
         {APPS.map((app) => (
-            <li role="option" class="launcher-item" id={`launch-${app.slug}`} data-kind="app" data-value={app.id} data-search={`${app.slug} ${app.label} ${app.hint}`.toLowerCase()} aria-selected="false">
+            <li role="option" class="launcher-item" id={`launch-${app.slug}`} data-kind="app" data-value={app.id} data-search={`${app.slug} ${app.label} ${app.hint} ${extraSearch[app.id] ?? ""}`.toLowerCase()} aria-selected="false">
                 <span class="launcher-item-label">{app.label}</span>
                 <span class="launcher-item-hint">{app.hint}</span>
             </li>

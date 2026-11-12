@@ -31,7 +31,8 @@ const terminalData = {
     const terminalData = dataEl?.textContent
         ? JSON.parse(dataEl.textContent)
         : { personalInfo: {}, projects: [], skills: [], apps: [], themes: [] };
-    const { personalInfo, projects, skills } = terminalData;
+    const { personalInfo, skills } = terminalData;
+    const projects: { name: string; tech: string[]; tagline: string; demo: string; repo: string }[] = terminalData.projects;
     const apps: { id: string; slug: string; label: string; hint: string }[] = terminalData.apps;
     const themes: { id: string; label: string }[] = terminalData.themes;
     const currentThemeLabel = () =>
@@ -60,6 +61,7 @@ const terminalData = {
             '  <span class="term-green">whoami</span>       — Información sobre mí',
             '  <span class="term-green">skills</span>       — Stack tecnológico',
             '  <span class="term-green">projects</span>     — Mis proyectos',
+            '  <span class="term-green">demo &lt;nombre&gt;</span> — Abre la demo de un proyecto en el navegador',
             '  <span class="term-green">contact</span>      — Cómo contactarme',
             '  <span class="term-green">apps</span>         — Lista de apps del escritorio',
             '  <span class="term-green">shortcuts</span>    — Atajos de teclado',
@@ -79,13 +81,19 @@ const terminalData = {
         ],
         skills: () => [
             '<span class="term-accent">Stack tecnológico:</span>',
-            ...skills.map((group) => `  ${group.category.padEnd(14)} →  <span class="term-green">${group.items.join(" · ")}</span>`),
+            ...skills.map((group: { category: string; items: string[] }) => `  ${group.category.padEnd(14)} →  <span class="term-green">${group.items.join(" · ")}</span>`),
         ],
         projects: () => [
             '<span class="term-accent">Proyectos:</span>',
-            ...projects.map((project, index) => `  [${index + 1}] <span class="term-green">${project.name}</span> — ${project.tech.join(" · ")}`),
+            ...projects.flatMap((project) => [
+                `  <span class="term-green">${project.name}</span> — ${project.tech.join(" · ")}`,
+                `    ${project.tagline}`,
+                ...(project.demo ? [`    demo    ${link(project.demo)}`] : []),
+                ...(project.repo ? [`    código  ${link(project.repo)}`] : []),
+            ]),
             '',
-            'Usa <span class="term-accent">open projects</span> para ver más detalles.',
+            'Usa <span class="term-accent">open projects</span> para verlos con capturas'
+                + (projects.some((p) => p.demo) ? ' o <span class="term-accent">demo &lt;proyecto&gt;</span> para abrir una demo aquí dentro.' : '.'),
         ],
         contact: () => [
             '<span class="term-accent">Contacto:</span>',
@@ -165,6 +173,21 @@ const terminalData = {
         return text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
     }
 
+    function link(url: string) {
+        const safe = escapeHtml(url);
+        return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe.replace(/^https?:\/\//, "")}</a>`;
+    }
+
+    function handleDemo(arg: string) {
+        const withDemo = projects.filter((p) => p.demo);
+        const project = withDemo.find((p) => p.name.toLowerCase() === arg) ?? (arg ? undefined : withDemo[0]);
+        if (!project) {
+            return [`<span class="term-red">Error:</span> no hay demo con ese nombre. Opciones: ${withDemo.map((p) => p.name).join(", ") || "ninguna"}`];
+        }
+        document.dispatchEvent(new CustomEvent("madara:browse", { detail: { url: project.demo } }));
+        return [`Abriendo la demo de <span class="term-green">${project.name}</span> en el navegador...`];
+    }
+
     function handleOpen(arg: string) {
         const app = apps.find((a) => a.slug === arg);
         if (app) {
@@ -195,6 +218,8 @@ const terminalData = {
 
         if (cmd === "open") {
             print(handleOpen(args[0] ?? ""));
+        } else if (cmd === "demo") {
+            print(handleDemo(args[0] ?? ""));
         } else if (cmd === "theme" && args[0]) {
             print(handleTheme(args[0]));
         } else if (COMMANDS[cmd]) {

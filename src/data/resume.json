@@ -64,13 +64,29 @@
   ],
   "projects": [
     {
+      "name": "tasktui",
+      "summary": "Gestor de tareas hecho para el teclado, tuyo y en tu propio servidor: TUI y CLI en Go, captura rápida en lenguaje natural, página web instalable y servidor MCP para Claude.",
+      "keywords": ["Go", "Bubble Tea", "SQLite", "Docker", "MCP"],
+      "url": "https://alfonsohr98.github.io/tasktui/",
+      "custom": {
+        "madaraOS": {
+          "tagline": "Tus tareas viven en tu terminal.",
+          "repo": "https://github.com/alfonsoHR98/tasktui",
+          "image": "/projects/tasktui-hoy.webp",
+          "imageWidth": 1760,
+          "imageHeight": 939,
+          "imageAlt": "tasktui en la vista Hoy: barra lateral con proyectos y etiquetas, lista de tareas del día y panel de detalle"
+        }
+      }
+    },
+    {
       "name": "MadaraOS",
-      "summary": "Portfolio personal con interfaz estilo sistema operativo, ventanas arrastrables y animaciones.",
+      "summary": "Este sitio: un portafolio con forma de escritorio en mosaico, con espacios de trabajo, lanzador, terminal y temas, manejable con teclado y hecho a mano en Astro y CSS.",
       "keywords": ["Astro", "TypeScript", "CSS"],
       "url": "https://github.com/alfonsoHR98/madara-dev",
       "custom": {
         "madaraOS": {
-          "color": "#4f9eff"
+          "tagline": "Este portafolio: un escritorio en mosaico."
         }
       }
     },

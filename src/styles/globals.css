@@ -26,23 +26,23 @@
 
 :root,
 :root[data-theme="madara"] {
-    /* Tormenta sobre la sierra: pizarra, nieve, musgo y brasa. */
+    /* Tormenta sobre la sierra: pizarra verdosa, nieve, jade y brasa. */
     color-scheme: dark;
-    --bg-deep: #0b0e11;
-    --bg: #12161a;
-    --surface: #181d22;
-    --surface-2: #20272d;
-    --border: #2b343b;
-    --border-strong: #3f4a52;
-    --text: #dde3df;
-    --text-2: #b0bab4;
-    --muted: #87938d;
-    --accent: #9cbf6b;
-    --accent-ink: #0b0e11;
+    --bg-deep: #0f1513;
+    --bg: #161d1b;
+    --surface: #1d2523;
+    --surface-2: #27302e;
+    --border: #394643;
+    --border-strong: #4d5c58;
+    --text: #dde4e0;
+    --text-2: #b2bdb8;
+    --muted: #8b9892;
+    --accent: #77c792;
+    --accent-ink: #0f1513;
     --brand: #e0a458;
-    --brand-ink: #0b0e11;
+    --brand-ink: #0f1513;
     --danger: #e3826f;
-    --selection: rgb(156 191 107 / 0.3);
+    --selection: rgb(119 199 146 / 0.28);
     --shadow: rgb(0 0 0 / 0.45);
 }
 
@@ -119,7 +119,7 @@
     --muted: #5c5b57;
     --accent: #1c6c66;
     --accent-ink: #fffcf0;
-    --brand: #bc5215;
+    --brand: #a8480f;
     --brand-ink: #fffcf0;
     --danger: #af3029;
     --selection: rgb(28 108 102 / 0.22);
@@ -195,6 +195,16 @@ button {
 
 ul {
     list-style: none;
+}
+
+/* `hidden` gana siempre, aunque el elemento tenga un display propio. */
+[hidden] {
+    display: none !important;
+}
+
+input,
+textarea {
+    caret-color: var(--accent);
 }
 
 ::selection {
@@ -273,7 +283,6 @@ kbd {
     margin-left: 0.08em;
     vertical-align: -0.08em;
     background: currentColor;
-    animation: blink 1.1s steps(1) infinite;
 }
 
 @keyframes blink {
@@ -338,6 +347,7 @@ kbd {
 /* Panel con título incrustado en el borde superior. */
 .panel {
     position: relative;
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 1rem 0.9rem 0.85rem;
@@ -350,7 +360,9 @@ kbd {
     left: 0.6rem;
     transform: translateY(-50%);
     padding: 0 0.35rem;
-    background: var(--bg);
+    /* Mitad superior con el color del escritorio y mitad inferior con el del panel:
+       tapa la línea del borde sin dibujar una caja ni partir el texto en dos tonos. */
+    background: linear-gradient(to bottom, var(--bg-deep) 50%, var(--bg) 50%);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.2;
@@ -376,6 +388,26 @@ kbd {
 .kv dd {
     color: var(--text);
     min-width: 0;
+}
+
+/* Lista en línea separada por puntos: el punto viaja con su elemento, así que
+   una línea nunca empieza con un separador suelto. */
+.dot-list span {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.dot-list span:not(:last-child)::after {
+    content: " · ";
+    white-space: pre;
+    color: var(--muted);
+}
+
+/* Pistas de teclado: sobran donde no hay teclado físico. */
+@media (hover: none), (max-width: 720px) {
+    .key-hint {
+        display: none;
+    }
 }
 
 /* ── Barra superior ────────────────────────────────────────── */
@@ -721,11 +753,25 @@ kbd {
 
 /* ── Inicio (dashboard) ────────────────────────────────────── */
 
+/* El inicio no tiene marco propio: sus paneles son mosaicos sobre el escritorio,
+   alineados con la línea del marco de las demás ventanas (mitad del título). */
+#window-home {
+    overflow: visible;
+}
+
+#window-home::before,
+#window-home .window-titlebar {
+    display: none;
+}
+
+#window-home .window-content {
+    padding: calc(var(--title-h) / 2) 0 0;
+}
+
 .home {
     min-height: 100%;
     display: grid;
-    gap: 1.35rem 1.1rem;
-    padding-top: 0.6rem;
+    gap: 8px;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
         "hero"
@@ -768,7 +814,7 @@ kbd {
 
 @container (min-width: 1000px) {
     .home {
-        grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(17rem, 24rem);
+        grid-template-columns: minmax(14rem, 0.85fr) minmax(0, 3fr) minmax(18rem, 1.25fr);
         grid-template-rows: auto auto 1fr auto;
         grid-template-areas:
             "menu hero project"
@@ -776,6 +822,36 @@ kbd {
             "menu hero status"
             "prompt prompt prompt";
     }
+}
+
+.home-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.home-keys {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.2rem 0.9rem;
+    font-size: 0.75rem;
+}
+
+.home-keys-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+}
+
+.home-keys dt {
+    color: var(--text-2);
+}
+
+.home-keys dd {
+    color: var(--muted);
 }
 
 .home-menu-list {
@@ -810,24 +886,24 @@ kbd {
 
 .home-hero {
     display: grid;
-    align-items: center;
-    padding: clamp(1.5rem, 5cqi, 3.5rem) clamp(1.1rem, 4cqi, 3rem);
+    place-items: center;
+    padding: clamp(2rem, 5cqi, 4rem) clamp(1.1rem, 4cqi, 3rem);
 }
 
 .home-hero-body {
-    max-width: 44rem;
+    max-width: 46rem;
+    text-align: center;
 }
 
-/* Estático en grande: el parpadeo queda solo en la marca de la barra. */
+/* La marca es estática: solo parpadea el caret de la terminal mientras escribes. */
 .home-mark .brand-cursor {
     width: 0.42em;
     height: 0.72em;
     vertical-align: 0;
-    animation: none;
 }
 
 .home-mark {
-    font-size: clamp(3.2rem, 9cqi, 6rem);
+    font-size: clamp(3.4rem, 8cqi, 7.5rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -853,22 +929,32 @@ kbd {
 }
 
 .home-summary {
-    margin-top: 1rem;
-    max-width: 58ch;
+    margin: 1.1rem auto 0;
+    max-width: 56ch;
     color: var(--text-2);
 }
 
 .home-actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.6rem;
     margin-top: 1.6rem;
 }
 
-.home-project {
+.home-project-list {
     display: grid;
-    gap: 0.5rem;
-    align-content: start;
+    gap: 0.85rem;
+}
+
+.home-project-item {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.home-project-item + .home-project-item {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
 }
 
 .home-project-name {
@@ -880,10 +966,8 @@ kbd {
     color: var(--text-2);
 }
 
-.home-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
+.home-project .project-links {
+    margin-top: 0.25rem;
 }
 
 .home-stack dd,
@@ -901,6 +985,7 @@ kbd {
     gap: 0.5rem;
     width: 100%;
     padding: 0.55rem 0.8rem;
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     text-align: left;
@@ -989,6 +1074,14 @@ kbd {
     gap: 0.25rem 1.2rem;
     margin-top: 0.8rem;
     color: var(--muted);
+}
+
+.resume-meta a {
+    color: inherit;
+}
+
+.resume-meta a:hover {
+    color: var(--accent);
 }
 
 .resume-socials,
@@ -1236,14 +1329,15 @@ a.resume-project-card:hover {
     padding-top: 0.4rem;
 }
 
-.projects-header h2 {
+.projects-title {
     font-size: 1.15rem;
     letter-spacing: -0.02em;
 }
 
 .project-card {
     display: grid;
-    gap: 0.7rem;
+    gap: 1.4rem;
+    align-content: start;
     padding: 1rem 1.1rem;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -1254,25 +1348,24 @@ a.resume-project-card:hover {
     border-color: var(--border-strong);
 }
 
-.project-featured h3 {
+.project-featured .project-body h3 {
     font-size: clamp(1.2rem, 3.4cqi, 1.6rem);
     letter-spacing: -0.02em;
 }
 
-.project-featured-body,
-.project-info {
+.project-body {
     display: grid;
     gap: 0.55rem;
+    align-content: start;
 }
 
-.project-featured p,
-.project-info p {
+.project-body h3 {
+    font-size: 0.95rem;
+}
+
+.project-body > p:not([class]) {
     color: var(--text-2);
     max-width: 62ch;
-}
-
-.project-info h3 {
-    font-size: 0.95rem;
 }
 
 .project-stack {
@@ -1281,24 +1374,43 @@ a.resume-project-card:hover {
     gap: 0.3rem;
 }
 
-.project-index {
-    font-size: 0.75rem;
-    color: var(--muted);
-    font-variant-numeric: tabular-nums;
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    margin-top: 0.35rem;
 }
 
-.project-links a {
-    font-weight: 500;
+/* Captura real del proyecto, enmarcada como un panel más del mosaico. */
+.project-shot {
+    position: relative;
+    align-self: start;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
 }
 
-.project-link-soon {
-    font-size: 0.8rem;
-    color: var(--muted);
+.project-shot .panel-title {
+    background: var(--bg);
+}
+
+.project-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1px;
+}
+
+@container (min-width: 860px) {
+    .project-featured.has-shot {
+        grid-template-columns: minmax(16rem, 1fr) minmax(0, 1.7fr);
+        gap: clamp(1.4rem, 3cqi, 2.4rem);
+        align-items: center;
+    }
 }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
     gap: 0.75rem;
 }
 
@@ -1625,6 +1737,21 @@ a.resume-project-card:hover {
     color: var(--brand);
 }
 
+/* En una ventana estrecha el dibujo empujaría los datos fuera: se queda solo el texto. */
+@container (max-width: 520px) {
+    .term-neofetch-art {
+        display: none;
+    }
+}
+
+.terminal-line a {
+    color: var(--text-2);
+}
+
+.terminal-line a:hover {
+    color: var(--accent);
+}
+
 .term-neofetch-head {
     color: var(--text);
     font-weight: 700;
@@ -1675,6 +1802,13 @@ a.resume-project-card:hover {
     color: var(--text);
 }
 
+.browser-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+    background: none;
+    color: var(--muted);
+}
+
 .browser-url-wrap {
     flex: 1;
     display: flex;
@@ -1687,8 +1821,17 @@ a.resume-project-card:hover {
     color: var(--muted);
 }
 
-.browser-url-wrap:focus-within {
+.browser-url-wrap:focus-within,
+.browser-app[aria-busy="true"] .browser-url-wrap {
     border-color: var(--accent);
+}
+
+.browser-url-wrap:has([aria-invalid="true"]) {
+    border-color: var(--danger);
+}
+
+.browser-url-wrap input::placeholder {
+    color: var(--muted);
 }
 
 .browser-url-wrap input {
@@ -1712,7 +1855,7 @@ a.resume-project-card:hover {
     text-align: center;
 }
 
-.browser-home p {
+.browser-home-title {
     color: var(--text);
     font-weight: 600;
 }
@@ -1737,8 +1880,23 @@ a.resume-project-card:hover {
     color: var(--text);
 }
 
+.browser-status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.browser-status span:first-child {
+    color: var(--text-2);
+}
+
 .browser-frame {
     flex: 1;
+    min-height: 0;
     width: 100%;
     border: 1px solid var(--border);
     border-radius: var(--radius);
@@ -1823,7 +1981,20 @@ a.resume-project-card:hover {
         bottom: var(--dock-h);
     }
 
+    :root {
+        --title-h: 1.75rem;
+    }
+
     .window .window-btn:not(.window-btn--close) {
+        display: none;
+    }
+
+    .window-btn--close {
+        width: 2.5rem;
+        height: 1.75rem;
+    }
+
+    .home-keys {
         display: none;
     }
 

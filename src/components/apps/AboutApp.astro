@@ -23,7 +23,7 @@ const featuredProjects = projects.slice(0, 3);
 
             <div class="resume-meta">
                 <span>{personalInfo.location}</span>
-                <span>{personalInfo.email}</span>
+                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
             </div>
 
             <div class="resume-socials">
@@ -72,11 +72,12 @@ const featuredProjects = projects.slice(0, 3);
         <h3 class="resume-section-title">{featuredProjects.length > 1 ? "Proyectos destacados" : "Proyecto destacado"}</h3>
         <div class="resume-projects-grid">
             {featuredProjects.map((project) => {
-                const hasUrl = Boolean(project.url && project.url !== "#");
+                const url = project.demo || project.repo;
+                const hasUrl = Boolean(url);
                 const Tag = hasUrl ? "a" : "div";
                 return (
                     <Tag
-                        href={hasUrl ? project.url : undefined}
+                        href={hasUrl ? url : undefined}
                         target={hasUrl ? "_blank" : undefined}
                         rel={hasUrl ? "noopener noreferrer" : undefined}
                         class="resume-project-card"

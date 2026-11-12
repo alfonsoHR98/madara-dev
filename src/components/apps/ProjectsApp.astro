@@ -1,61 +1,51 @@
 ---
 import data from "../../data/profile";
+import ProjectLinks from "../ProjectLinks.astro";
 
-const projects = data.projects.map((project, index) => ({
-    ...project,
-    featured: index === 0,
-    hasUrl: Boolean(project.url && project.url !== "#"),
-    linkLabel: /github\.com/.test(project.url) ? "Ver código" : "Ver sitio",
-}));
-const featured = projects.find((project) => project.featured);
-const rest = projects.filter((project) => !project.featured);
+const [featured, ...rest] = data.projects;
 ---
 
 <section class="projects-panel">
-    <div class="projects-header">
-        <h2>Mi trabajo</h2>
-    </div>
+    <h2 class="projects-title">Mi trabajo</h2>
 
     {featured && (
-        <article class="project-card project-featured">
-            <div class="project-featured-body">
+        <article class:list={["project-card", "project-featured", { "has-shot": featured.image }]}>
+            <div class="project-body">
                 <h3>{featured.name}</h3>
                 <p>{featured.desc}</p>
-                <div class="project-stack">
-                    {featured.tech.map((tech) => <span class="tag">{tech}</span>)}
-                </div>
+                <p class="project-stack">{featured.tech.map((tech) => <span class="tag">{tech}</span>)}</p>
+                <ProjectLinks name={featured.name} demo={featured.demo} repo={featured.repo} />
             </div>
-            <div class="project-links">
-                {featured.hasUrl ? (
-                    <a href={featured.url} target="_blank" rel="noopener noreferrer">{featured.linkLabel}</a>
-                ) : (
-                    <span class="project-link-soon">Próximamente</span>
-                )}
-            </div>
+            {featured.image && (
+                <figure class="project-shot">
+                    <figcaption class="panel-title">{featured.name}</figcaption>
+                    <img
+                        src={featured.image.src}
+                        alt={featured.image.alt}
+                        width={featured.image.width}
+                        height={featured.image.height}
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </figure>
+            )}
         </article>
     )}
 
     {rest.length > 0 && (
-    <div class="projects-grid">
-        {rest.map(p => (
-            <article class="project-card">
-                <span class="project-index">{String(projects.indexOf(p) + 1).padStart(2, "0")}</span>
-                <div class="project-info">
-                    <h3>{p.name}</h3>
-                    <p>{p.desc}</p>
-                    <div class="project-stack">
-                        {p.tech.map((tech) => <span class="tag">{tech}</span>)}
+        <div class="projects-grid">
+            {rest.map((project) => (
+                <article class="project-card">
+                    <div class="project-body">
+                        <h3>{project.name}</h3>
+                        <p>{project.desc}</p>
+                        <p class="project-stack">{project.tech.map((tech) => <span class="tag">{tech}</span>)}</p>
+                        <ProjectLinks name={project.name} demo={project.demo} repo={project.repo} />
                     </div>
-                </div>
-                <div class="project-links">
-                    {p.hasUrl ? (
-                        <a href={p.url} target="_blank" rel="noopener noreferrer">{p.linkLabel}</a>
-                    ) : (
-                        <span class="project-link-soon">Próximamente</span>
-                    )}
-                </div>
-            </article>
-        ))}
-    </div>
+                </article>
+            ))}
+        </div>
     )}
+
+    {!featured && <p class="muted">Todavía no hay proyectos publicados.</p>}
 </section>

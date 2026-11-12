@@ -2,19 +2,19 @@
 name: MadaraOS
 description: Portafolio de Alfonso Hernández como escritorio en mosaico manejable con teclado, en una sola familia monoespaciada y temas por tokens.
 colors:
-  bg-deep: "#0b0e11"
-  bg: "#12161a"
-  surface: "#181d22"
-  surface-2: "#20272d"
-  border: "#2b343b"
-  border-strong: "#3f4a52"
-  text: "#dde3df"
-  text-2: "#b0bab4"
-  muted: "#87938d"
-  accent: "#9cbf6b"
-  accent-ink: "#0b0e11"
+  bg-deep: "#0f1513"
+  bg: "#161d1b"
+  surface: "#1d2523"
+  surface-2: "#27302e"
+  border: "#394643"
+  border-strong: "#4d5c58"
+  text: "#dde4e0"
+  text-2: "#b2bdb8"
+  muted: "#8b9892"
+  accent: "#77c792"
+  accent-ink: "#0f1513"
   brand: "#e0a458"
-  brand-ink: "#0b0e11"
+  brand-ink: "#0f1513"
   brand-hover: "#e0ad6b"
   danger: "#e3826f"
 typography:
@@ -120,7 +120,7 @@ components:
 
 MadaraOS es un escritorio de desarrollador en mosaico (al modo de Hyprland/Omarchy) que hace de portafolio. Todo es texto monoespaciado sobre pizarra de tormenta: paneles dibujados con una línea de 1px, títulos que cortan esa línea como en una TUI, ventanas separadas por exactamente 8px y un teclado que lo controla todo (Alt+Espacio, Alt+1..3, Alt+F, Alt+Q). La densidad es la de una terminal bien configurada: mucha información por pantalla, jerarquía hecha con peso, tamaño y tres tonos de texto, nunca con cajas de color.
 
-El sistema tiene dos voces cromáticas y nada más. El musgo (accent) dice "aquí está el foco / el estado"; la brasa (brand) dice "esto es Madara / esta es la acción que importa". El resto es una escala de neutros fríos que se intercambia completa por tema (`[data-theme]` en `<html>`): Madara por defecto, Tokyo Night, Gruvbox, Rosé Pine y Flexoki claro. Ningún componente conoce los colores; solo conoce los roles.
+El sistema tiene dos voces cromáticas y nada más. El jade (accent) dice "aquí está el foco / el estado"; la brasa (brand) dice "esto es Madara / esta es la acción que importa". El resto es una escala de neutros fríos que se intercambia completa por tema (`[data-theme]` en `<html>`): Madara por defecto, Tokyo Night, Gruvbox, Rosé Pine y Flexoki claro. Ningún componente conoce los colores; solo conoce los roles.
 
 El mundo rechaza explícitamente el "portfolio estilo macOS": nada de vidrio, semáforos, dock con magnificación ni iconos de colores. La profundidad es plana; solo lo que flota (ventana flotante, lanzador) proyecta sombra.
 
@@ -128,19 +128,19 @@ El mundo rechaza explícitamente el "portfolio estilo macOS": nada de vidrio, se
 - Una sola familia: JetBrains Mono autoalojada (variable 100–800), ligaduras desactivadas.
 - Paneles y ventanas con borde de 1px, esquinas de 2px y título incrustado en el borde superior.
 - Mosaico dwindle con separación de 8px, hasta 4 ventanas por espacio y 3 espacios de trabajo.
-- Dos acentos con roles fijos: musgo para foco/estado, brasa para marca y acción principal.
+- Dos acentos con roles fijos: jade para foco/estado, brasa para marca y acción principal.
 - Temas completos por tokens; cambiar de tema no toca ningún componente.
 - Movimiento corto y con ease-out; todo se apaga con `prefers-reduced-motion`.
 
 ## Colors
 
-Pizarra fría casi negra con texto nieve ligeramente verdoso, un musgo de foco y una brasa de marca; los valores del frontmatter son el tema Madara (por defecto).
+Pizarra verdosa oscura (tono ~165°) con texto nieve del mismo tinte, un jade de foco y una brasa de marca. Neutros y jade comparten familia verde; la brasa queda a ~106° del jade para que las dos voces no se confundan; los valores del frontmatter son el tema Madara (por defecto).
 
 ### Primary
 - **Brasa** (brand): la marca `>M_` (barra, arranque, dashboard, arte de neofetch), el relleno del botón principal ("Contactar", "Enviar"), las iniciales del avatar y el borde del enlace social principal. Su texto encima es **Tinta Brasa** (brand-ink). Hover: brasa mezclada al 86 % con el texto (brand-hover).
 
 ### Secondary
-- **Musgo** (accent): estado de foco y navegación. Borde y título de la ventana enfocada, espacio de trabajo activo (relleno), enlaces, outline de `:focus-visible` (2px, offset 2px), borde del lanzador, ítem seleccionado del lanzador, campos enfocados, títulos de sección del CV, usuario del prompt, "disponible", barras de idioma y la serpiente. Texto sobre musgo: **Tinta Musgo** (accent-ink).
+- **Jade** (accent): estado de foco y navegación. Borde y título de la ventana enfocada, espacio de trabajo activo (relleno), enlaces, outline de `:focus-visible` (2px, offset 2px), borde del lanzador, ítem seleccionado del lanzador, campos enfocados, títulos de sección del CV, usuario del prompt, "disponible", barras de idioma y la serpiente. Texto sobre jade: **Tinta Jade** (accent-ink).
 
 ### Tertiary
 - **Coral de Alerta** (danger): solo errores (nota de error del formulario, `term-red`) y el hover del botón cerrar ventana.
@@ -161,14 +161,14 @@ Cada tema redefine los mismos 16 tokens (`--bg-deep` … `--shadow`) en `src/sty
 
 | Tema | bg | accent | brand | esquema |
 |---|---|---|---|---|
-| Madara | #12161a | #9cbf6b | #e0a458 | oscuro |
+| Madara | #161d1b | #77c792 | #e0a458 | oscuro |
 | Tokyo Night | #1a1b26 | #7aa2f7 | #ff9e64 | oscuro |
 | Gruvbox | #1d2021 | #b8bb26 | #fe8019 | oscuro |
 | Rosé Pine | #191724 | #c4a7e7 | #f6c177 | oscuro |
-| Flexoki claro | #fffcf0 | #1c6c66 | #bc5215 | claro |
+| Flexoki claro | #fffcf0 | #1c6c66 | #a8480f | claro |
 
 ### Named Rules
-**The Dos Voces Rule.** El musgo marca foco y estado; la brasa marca la identidad y como máximo una acción principal por vista. Nunca se intercambian sus papeles y no se añade un tercer acento.
+**The Dos Voces Rule.** El jade marca foco y estado; la brasa marca la identidad y como máximo una acción principal por vista. Nunca se intercambian sus papeles y no se añade un tercer acento.
 
 **The Solo Roles Rule.** Ningún componente escribe un color literal: todo sale de `var(--token)`. Un tema nuevo es un bloque `[data-theme]` con los 16 tokens y una entrada en `THEMES`; si un componente se ve mal en un tema, se arregla el token, no el componente.
 
@@ -200,11 +200,11 @@ Dentro de cada ventana el contenido es un contenedor (`container-type: inline-si
 
 Ritmo: 0.3rem entre tags, 0.6rem entre botones, 1.1rem de padding de contenido y separación de columnas, 1.35–1.6rem entre bloques.
 
-**Móvil (≤720px):** una sola ventana a la vez a pantalla completa, barra de apps abajo (3.25rem) con el botón `>M` del lanzador y una pestaña por ventana abierta; se ocultan los controles flotar/maximizar, el nombre de la app enfocada en la barra y el borde de foco en musgo. Los campos suben a 16px para evitar el zoom de iOS.
+**Móvil (≤720px):** una sola ventana a la vez a pantalla completa, barra de apps abajo (3.25rem) con el botón `>M` del lanzador y una pestaña por ventana abierta; se ocultan los controles flotar/maximizar, el nombre de la app enfocada en la barra y el borde de foco en jade. Los campos suben a 16px para evitar el zoom de iOS.
 
 ## Elevation & Depth
 
-Plano por defecto. La profundidad se expresa con tres tonos de fondo (bg-deep detrás de todo, bg en las ventanas, surface/surface-2 en estados) y con el borde: reposo en Línea, foco en Musgo. Solo lo que flota sobre el mosaico proyecta sombra, y la sombra usa el token `--shadow` del tema.
+Plano por defecto. La profundidad se expresa con tres tonos de fondo (bg-deep detrás de todo, bg en las ventanas, surface/surface-2 en estados) y con el borde: reposo en Línea, foco en Jade. Solo lo que flota sobre el mosaico proyecta sombra, y la sombra usa el token `--shadow` del tema.
 
 ### Shadow Vocabulary
 - **Ventana flotante** (`box-shadow: 0 18px 40px -12px var(--shadow)`): solo en `.window.is-floating`.
@@ -227,9 +227,9 @@ Rectos y tranquilos; el peso lo pone el color, no el tamaño.
 - **Shape:** esquinas de 2px, borde de 1px.
 - **Primary:** relleno brasa con tinta brasa, peso 600, padding 0.5rem 0.95rem. Uno por vista ("Contactar" en inicio, "Enviar" en contacto).
 - **Secondary:** sin relleno, borde Línea Firme, texto Nieve, peso 500.
-- **Hover / Focus:** el secundario toma Superficie Alzada; el primario se aclara hacia el texto (86 %). Transición de fondo y borde de 150ms. Foco: outline musgo de 2px con offset de 2px (global).
+- **Hover / Focus:** el secundario toma Superficie Alzada; el primario se aclara hacia el texto (86 %). Transición de fondo y borde de 150ms. Foco: outline jade de 2px con offset de 2px (global).
 - **Disabled:** opacidad 0.55 y cursor `progress`.
-- **Botón de icono (controles de ventana, navegador):** 1.3 × 1.2rem, icono Lucide de 13px en Liquen; hover con Superficie Alzada y Nieve; cerrar se vuelve coral; maximizar activo (`aria-pressed`) en musgo.
+- **Botón de icono (controles de ventana, navegador):** 1.3 × 1.2rem, icono Lucide de 13px en Liquen; hover con Superficie Alzada y Nieve; cerrar se vuelve coral; maximizar activo (`aria-pressed`) en jade.
 
 ### Chips
 - **Style:** tag con borde Línea de 1px, texto Nieve Gris a 0.75rem, padding 0 0.4rem, esquinas de 2px, sin relleno.
@@ -237,22 +237,24 @@ Rectos y tranquilos; el peso lo pone el color, no el tamaño.
 
 ### Cards / Containers
 - **Panel:** borde Línea, esquinas 2px, padding 1rem 0.9rem 0.85rem, título incrustado. Es el contenedor del dashboard.
-- **Tarjeta de proyecto / contacto:** borde Línea, padding ~0.8–1.1rem; hover a Línea Firme + Superficie, o a borde musgo en tarjetas enlazadas del CV. La tarjeta destacada usa Línea Firme en reposo.
+- **Tarjeta de proyecto / contacto:** borde Línea, padding ~0.8–1.1rem; hover a Línea Firme + Superficie, o a borde jade en tarjetas enlazadas del CV. La tarjeta destacada usa Línea Firme en reposo.
+- **Captura de proyecto:** imagen real del proyecto dentro de un marco de Línea Firme con el nombre incrustado en el borde, como un panel más. A partir de 860px de ventana va a la derecha del texto (1 : 1.7); por debajo, bajo el texto. No se recolorea por tema: es una captura, no una ilustración.
+- **Enlaces de proyecto:** "Ver demo" (icono play; abre la demo dentro de la app Navegador, o en pestaña nueva en móvil o con Ctrl/Cmd) y "Ver código" (flecha diagonal, pestaña nueva). Componente `src/components/ProjectLinks.astro`.
 - **Background:** transparente sobre la Pizarra de la ventana.
 - **Shadow Strategy:** ninguna (ver Elevation & Depth).
 
 ### Inputs / Fields
 - **Style:** fondo Superficie, borde Línea de 1px, esquinas 2px, padding 0.55rem 0.65rem, 0.875rem (1rem en móvil). Etiqueta encima a 0.78rem en Nieve Gris. Select con flecha dibujada con dos gradientes en Liquen.
-- **Focus:** sin outline; el borde pasa a musgo.
-- **Error / Success:** la nota bajo el formulario cambia a coral o musgo según `data-state`.
+- **Focus:** sin outline; el borde pasa a jade.
+- **Error / Success:** la nota bajo el formulario cambia a coral o jade según `data-state`.
 
 ### Navigation
-- **Barra superior:** 2rem, fondo Pizarra Profunda, texto Label. Izquierda: botón `>M_` (abre el lanzador; el cursor parpadea), espacios 1–3 (activo relleno de musgo, con ventanas en Nieve, vacíos en Liquen), nombre de la app enfocada. Derecha: tema actual con icono de paleta (Alt+T cicla) y reloj con cifras tabulares.
-- **Lanzador (Alt+Espacio):** `<dialog>` de 34rem a 16vh del borde, borde musgo, sombra de lanzador. Búsqueda arriba, grupos "apps" y "temas", ítem seleccionado con Superficie Alzada y etiqueta en musgo, footer con `kbd`.
-- **Móvil:** barra inferior con `>M` y pestañas de 2.5rem; la activa en musgo sobre Superficie Alzada.
+- **Barra superior:** 2rem, fondo Pizarra Profunda, texto Label. Izquierda: botón `>M_` (abre el lanzador; el cursor parpadea), espacios 1–3 (activo relleno de jade, con ventanas en Nieve, vacíos en Liquen), nombre de la app enfocada. Derecha: tema actual con icono de paleta (Alt+T cicla) y reloj con cifras tabulares.
+- **Lanzador (Alt+Espacio):** `<dialog>` de 34rem a 16vh del borde, borde jade, sombra de lanzador. Búsqueda arriba, grupos "apps" y "temas", ítem seleccionado con Superficie Alzada y etiqueta en jade, footer con `kbd`.
+- **Móvil:** barra inferior con `>M` y pestañas de 2.5rem; la activa en jade sobre Superficie Alzada.
 
 ### Ventana en mosaico (signature)
-`WindowFrame` es el componente central: título en minúsculas en el borde, controles flotar/maximizar/cerrar a la derecha, contenido con scroll propio. Reposo: borde y título en Línea/Liquen. Enfocada: borde y título en musgo (transición de borde 150ms). Al abrirse entra con opacidad 0→1 y escala 0.985→1 en 200ms; al recolocarse el mosaico, posición y tamaño se deslizan 260ms con `--ease-out`. Flotante: fondo sólido bajo título y controles, sombra de flotante, cursor `grab`.
+`WindowFrame` es el componente central: título en minúsculas en el borde, controles flotar/maximizar/cerrar a la derecha, contenido con scroll propio. Reposo: borde y título en Línea/Liquen. Enfocada: borde y título en jade (transición de borde 150ms). Al abrirse entra con opacidad 0→1 y escala 0.985→1 en 200ms; al recolocarse el mosaico, posición y tamaño se deslizan 260ms con `--ease-out`. Flotante: fondo sólido bajo título y controles, sombra de flotante, cursor `grab`.
 
 ### Marca `>M_`
 `>M` en peso 700–800 y color brasa seguido de un bloque-cursor del ancho de un carácter. Solo el cursor de la barra (y el de la pantalla de arranque) parpadea en reposo (1.1s, `steps(1)`); el grande del dashboard es estático, y el del prompt y la terminal solo parpadean con hover o foco.
@@ -261,8 +263,8 @@ Rectos y tranquilos; el peso lo pone el color, no el tamaño.
 
 ### Do:
 - **Do** separar ventanas con 8px exactos de Pizarra Profunda y dejar que el mosaico decida el tamaño.
-- **Do** nombrar cada ventana y panel en su borde superior, en minúsculas, a 0.75rem y en Liquen (musgo cuando la ventana está enfocada).
-- **Do** usar musgo para foco, selección y estado, y brasa solo para la marca y una acción principal por vista.
+- **Do** nombrar cada ventana y panel en su borde superior, en minúsculas, a 0.75rem y en Liquen (jade cuando la ventana está enfocada).
+- **Do** usar jade para foco, selección y estado, y brasa solo para la marca y una acción principal por vista.
 - **Do** referenciar siempre `var(--token)` y probar cada pantalla nueva en los cinco temas, incluido Flexoki claro.
 - **Do** escalar tipografía grande con `cqi` y reorganizar apps con container queries.
 - **Do** mover ventanas con `cubic-bezier(0.16, 1, 0.3, 1)` en 200–260ms y respetar `prefers-reduced-motion` (todo a cero).

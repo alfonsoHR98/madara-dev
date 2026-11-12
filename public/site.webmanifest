@@ -4,8 +4,8 @@
   "description": "Portfolio de Alfonso Hernández, Full Stack Developer.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0f10",
-  "theme_color": "#0f0f10",
+  "background_color": "#0f1513",
+  "theme_color": "#161d1b",
   "icons": [
     {
       "src": "/icon-192.png",

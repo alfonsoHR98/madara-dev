@@ -1,79 +1,169 @@
-<div class="browser-app">
+---
+import { ArrowLeft, ArrowRight, ArrowUpRight, Globe, House, RotateCw } from "@lucide/astro";
+import data from "../../data/profile";
+
+// Accesos rápidos: solo sitios que aceptan mostrarse dentro de un iframe.
+// GitHub, MDN o Supabase lo impiden (X-Frame-Options), así que no van aquí.
+const suggestions = [
+    ...data.projects.filter((p) => p.demo).map((p) => ({ label: `${p.name} · demo`, url: p.demo })),
+    { label: "Astro Docs", url: "https://docs.astro.build/es/" },
+    { label: "JSON Resume", url: "https://jsonresume.org/schema" },
+];
+---
+
+<div class="browser-app" id="browser-app">
     <div class="browser-toolbar">
-        <button class="browser-nav-btn" id="browser-back" title="Atrás">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        <button type="button" class="browser-nav-btn" id="browser-back" aria-label="Atrás" title="Atrás" disabled>
+            <ArrowLeft size={14} aria-hidden="true" />
         </button>
-        <button class="browser-nav-btn" id="browser-forward" title="Adelante">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <button type="button" class="browser-nav-btn" id="browser-forward" aria-label="Adelante" title="Adelante" disabled>
+            <ArrowRight size={14} aria-hidden="true" />
         </button>
-        <button class="browser-nav-btn" id="browser-home-btn" title="Inicio">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <button type="button" class="browser-nav-btn" id="browser-home-btn" aria-label="Nueva pestaña" title="Nueva pestaña">
+            <House size={14} aria-hidden="true" />
         </button>
-        <button class="browser-nav-btn" id="browser-refresh" title="Recargar">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        <button type="button" class="browser-nav-btn" id="browser-refresh" aria-label="Recargar" title="Recargar" disabled>
+            <RotateCw size={14} aria-hidden="true" />
         </button>
-        <div class="browser-url-wrap">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <input type="text" id="browser-url-input" placeholder="Escribe una URL y presiona Enter..." />
-        </div>
+        <label class="browser-url-wrap">
+            <Globe size={13} aria-hidden="true" />
+            <input type="text" id="browser-url-input" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe una URL y presiona Enter" aria-label="Dirección" />
+        </label>
+        <a class="browser-nav-btn" id="browser-external" target="_blank" rel="noopener noreferrer" aria-label="Abrir en una pestaña nueva" title="Abrir en una pestaña nueva" hidden>
+            <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
     </div>
 
     <div class="browser-home" id="browser-home">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <p>Nueva pestaña</p>
-        <span>Escribe una URL arriba o elige un acceso rápido</span>
+        <p class="browser-home-title">Nueva pestaña</p>
+        <p>Escribe una dirección arriba o elige un acceso rápido.</p>
         <div class="browser-suggestions">
-            <button data-url="https://github.com/alfonsoHR98">Mi GitHub</button>
-            <button data-url="https://developer.mozilla.org/es">MDN Docs</button>
-            <button data-url="https://astro.build/docs">Astro Docs</button>
-            <button data-url="https://supabase.com/docs">Supabase</button>
+            {suggestions.map((s) => (
+                <button type="button" data-url={s.url}>{s.label}</button>
+            ))}
         </div>
     </div>
 
-    <iframe id="browser-frame" class="browser-frame" title="Navegador integrado" style="display:none"></iframe>
+    <iframe
+        id="browser-frame"
+        class="browser-frame"
+        title="Página abierta en el navegador integrado"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+        referrerpolicy="no-referrer"
+        hidden></iframe>
+    <p class="browser-status" id="browser-status" hidden>
+        <span id="browser-status-text" aria-live="polite"></span>
+        <span>¿En blanco? El sitio no permite mostrarse aquí; ábrelo en una pestaña nueva.</span>
+    </p>
 </div>
 
 <script>
+    const app = document.getElementById("browser-app") as HTMLElement;
     const frame = document.getElementById("browser-frame") as HTMLIFrameElement;
     const input = document.getElementById("browser-url-input") as HTMLInputElement;
     const home = document.getElementById("browser-home") as HTMLElement;
-    const backBtn = document.getElementById("browser-back");
-    const forwardBtn = document.getElementById("browser-forward");
-    const refreshBtn = document.getElementById("browser-refresh");
+    const status = document.getElementById("browser-status") as HTMLElement;
+    const statusText = document.getElementById("browser-status-text") as HTMLElement;
+    const external = document.getElementById("browser-external") as HTMLAnchorElement;
+    const backBtn = document.getElementById("browser-back") as HTMLButtonElement;
+    const forwardBtn = document.getElementById("browser-forward") as HTMLButtonElement;
+    const refreshBtn = document.getElementById("browser-refresh") as HTMLButtonElement;
+    const homeBtn = document.getElementById("browser-home-btn") as HTMLButtonElement;
 
-    function navigate(url: string) {
-        let full = url.trim();
-        if (!full.startsWith("http://") && !full.startsWith("https://")) {
-            full = "https://" + full;
+    // Historial propio: el de un iframe de otro origen no se puede leer ni mover.
+    const visited: string[] = [];
+    let at = -1;
+
+    function normalize(raw: string): string | null {
+        const text = raw.trim();
+        if (!text) return null;
+        try {
+            const url = new URL(/^https?:\/\//i.test(text) ? text : `https://${text}`);
+            return url.hostname.includes(".") || url.hostname === "localhost" ? url.href : null;
+        } catch {
+            return null;
         }
-        input.value = full;
-        home.style.display = "none";
-        frame.style.display = "block";
-        frame.src = full;
     }
 
+    function render() {
+        const url = at >= 0 ? visited[at] : "";
+        const showing = Boolean(url);
+        home.hidden = showing;
+        frame.hidden = !showing;
+        status.hidden = !showing;
+        external.hidden = !showing;
+        backBtn.disabled = at < 0;
+        forwardBtn.disabled = at >= visited.length - 1;
+        refreshBtn.disabled = !showing;
+        input.value = url;
+        input.removeAttribute("aria-invalid");
+        if (!showing) {
+            frame.removeAttribute("src");
+            app.removeAttribute("aria-busy");
+            return;
+        }
+        external.href = url;
+        statusText.textContent = `Cargando ${new URL(url).hostname}…`;
+        app.setAttribute("aria-busy", "true");
+        frame.src = url;
+    }
+
+    function navigate(raw: string) {
+        const url = normalize(raw);
+        if (!url) {
+            input.setAttribute("aria-invalid", "true");
+            return;
+        }
+        visited.splice(at + 1);
+        visited.push(url);
+        at = visited.length - 1;
+        render();
+    }
+
+    frame.addEventListener("load", () => {
+        if (at < 0) return;
+        app.removeAttribute("aria-busy");
+        statusText.textContent = new URL(visited[at]).hostname;
+    });
+
     input.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" && input.value.trim()) navigate(input.value);
+        if (e.key === "Enter") navigate(input.value);
+    });
+    input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
+    input.addEventListener("focus", () => input.select());
+
+    homeBtn.addEventListener("click", () => {
+        at = -1;
+        render();
+    });
+    backBtn.addEventListener("click", () => {
+        at -= 1;
+        render();
+    });
+    forwardBtn.addEventListener("click", () => {
+        at += 1;
+        render();
+    });
+    refreshBtn.addEventListener("click", render);
+
+    app.querySelectorAll<HTMLButtonElement>(".browser-suggestions button").forEach((btn) => {
+        btn.addEventListener("click", () => navigate(btn.dataset.url ?? ""));
     });
 
-    const homeBtn = document.getElementById("browser-home-btn");
-    homeBtn?.addEventListener("click", () => {
-        frame.style.display = "none";
-        frame.src = "";
-        input.value = "";
-        home.style.display = "flex";
+    // Enlaces data-browse de otras apps (demos de proyectos): se abren aquí dentro.
+    // Con Ctrl/Cmd/Shift, botón central o en móvil siguen su href normal.
+    const mobileMQ = matchMedia("(max-width: 720px)");
+    document.addEventListener("click", (e) => {
+        const link = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[data-browse]");
+        if (!link || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || mobileMQ.matches) return;
+        e.preventDefault();
+        document.dispatchEvent(new CustomEvent("madara:open-app", { detail: { id: "window-browser" } }));
+        navigate(link.dataset.browse ?? "");
     });
-
-    refreshBtn?.addEventListener("click", () => {
-        if (frame.src) { frame.src = frame.src; }
-    });
-    backBtn?.addEventListener("click", () => { frame.contentWindow?.history.back(); });
-    forwardBtn?.addEventListener("click", () => { frame.contentWindow?.history.forward(); });
-
-    document.querySelectorAll<HTMLButtonElement>(".browser-suggestions button").forEach(btn => {
-        btn.addEventListener("click", () => {
-            const url = btn.dataset.url;
-            if (url) navigate(url);
-        });
+    document.addEventListener("madara:browse", (e) => {
+        const url = (e as CustomEvent<{ url?: string }>).detail?.url;
+        if (!url) return;
+        document.dispatchEvent(new CustomEvent("madara:open-app", { detail: { id: "window-browser" } }));
+        navigate(url);
     });
 </script>

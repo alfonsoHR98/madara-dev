@@ -10,6 +10,7 @@ target_fingerprint: "sha256:bd7b202c25df99a23462e9d9ef15344f7d72eca6801c4df8d55d
 target_path: /Users/madaradev/work/madaradev/madara-dev/src/pages/index.astro
 timestamp: 2026-11-06T17-11-48Z
 slug: src-pages-index-astro
+closed: true
 ---
 # Critique: MadaraOS (src/pages/index.astro), 2026-11-06
 

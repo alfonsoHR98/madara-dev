@@ -1,0 +1,29 @@
+---
+import { ArrowUpRight, Play } from "@lucide/astro";
+
+// Enlaces de un proyecto. La demo se abre dentro del Navegador de MadaraOS
+// (ver BrowserApp.astro, atributo data-browse); el código, en una pestaña nueva.
+interface Props {
+    name: string;
+    demo?: string;
+    repo?: string;
+}
+const { name, demo, repo } = Astro.props;
+---
+
+{(demo || repo) && (
+    <p class="project-links">
+        {demo && (
+            <a class="link" href={demo} data-browse={demo} target="_blank" rel="noopener noreferrer" aria-label={`Ver demo de ${name}`}>
+                <Play size={12} aria-hidden="true" />
+                Ver demo
+            </a>
+        )}
+        {repo && (
+            <a class="link" href={repo} target="_blank" rel="noopener noreferrer" aria-label={`Ver código de ${name} en GitHub`}>
+                Ver código
+                <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+        )}
+    </p>
+)}

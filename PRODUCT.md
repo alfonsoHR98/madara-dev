@@ -51,10 +51,10 @@ El propio sitio funciona como demostración de oficio: un escritorio de desarrol
 ## Evidence on Hand
 
 - Hay datos reales de nombre, rol, ubicación, email (contact@madara.dev), GitHub (github.com/alfonsoHR98), skills e idiomas.
-- MadaraOS es el único proyecto real registrado.
+- Proyectos reales registrados: tasktui (gestor de tareas de terminal en Go, con repo público, página con demo en vivo y captura real en `public/projects/`) y MadaraOS.
 - **Pendiente de datos reales. No se deben inventar ni rellenar con contenido ficticio:**
   - empresas de experiencia ("Tu Empresa Actual", "Empresa Anterior");
-  - los proyectos 2 a 4 y sus URLs;
+  - los proyectos de relleno ("Proyecto 2" a "Proyecto 4") y sus URLs;
   - el perfil de LinkedIn;
   - la educación y las certificaciones;
   - la foto de avatar.

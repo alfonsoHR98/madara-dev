@@ -1,7 +1,7 @@
 // Adaptador: convierte resume.json (formato JSON Resume, https://jsonresume.org/schema)
 // a la forma que consumen las apps de MadaraOS. Para cambiar contenido edita
 // resume.json; este archivo solo traduce campos.
-// Datos propios de MadaraOS (alias, colores, porcentajes) van en `custom.madaraOS`.
+// Datos propios de MadaraOS (alias, capturas, porcentajes) van en `custom.madaraOS`.
 // Una entrada con `"custom": { "madaraOS": { "draft": true } }` es contenido de
 // relleno: no se muestra en ninguna app. Quita la marca cuando el dato sea real.
 import resume from "./resume.json";
@@ -53,14 +53,33 @@ export const experience = published(resume.work as (typeof resume.work[number] &
     achievements: job.highlights ?? [],
 }));
 
-export const projects = published(resume.projects as (typeof resume.projects[number] & Custom)[]).map((project) => ({
-    name: project.name,
-    tech: project.keywords ?? [],
-    desc: project.summary ?? "",
-    url: project.url || "#",
-    stars: extra<number>(project, "stars") ?? null,
-    color: extra<string>(project, "color"),
-}));
+const isGithub = (url: string) => /^https?:\/\/(www\.)?github\.com\//.test(url);
+
+// `url` es el enlace principal del proyecto. Si apunta a GitHub cuenta como
+// repositorio; si no, como demo. `custom.madaraOS.repo` y `.demo` añaden el otro.
+// `custom.madaraOS.image` (con imageWidth, imageHeight e imageAlt) es una captura
+// real del proyecto servida desde public/.
+export const projects = published(resume.projects as (typeof resume.projects[number] & Custom)[]).map((project) => {
+    const url = project.url ?? "";
+    const image = extra<string>(project, "image");
+    return {
+        name: project.name,
+        tech: project.keywords ?? [],
+        desc: project.summary ?? "",
+        // Frase corta para sitios estrechos (dashboard, terminal).
+        tagline: extra<string>(project, "tagline") ?? project.summary ?? "",
+        repo: extra<string>(project, "repo") ?? (isGithub(url) ? url : ""),
+        demo: extra<string>(project, "demo") ?? (url && !isGithub(url) ? url : ""),
+        image: image
+            ? {
+                  src: image,
+                  width: extra<number>(project, "imageWidth") ?? 1600,
+                  height: extra<number>(project, "imageHeight") ?? 900,
+                  alt: extra<string>(project, "imageAlt") ?? `Captura de ${project.name}`,
+              }
+            : null,
+    };
+});
 
 export const skills = resume.skills.map((group) => ({
     category: group.name,

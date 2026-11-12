@@ -4,7 +4,7 @@ Portafolio personal con forma de escritorio en mosaico (inspirado en Omarchy/Hyp
 
 Incluye:
 - Ventanas en mosaico con espacios de trabajo, modo flotante y maximizar
-- Dashboard de inicio con perfil, stack, proyecto destacado y contacto
+- Dashboard de inicio con perfil, stack, proyectos y contacto
 - Lanzador con búsqueda (Alt + Espacio) y atajos con Alt
 - Cinco temas intercambiables (Madara, Tokyo Night, Gruvbox, Rosé Pine, Flexoki claro)
 - Terminal con `help`, `whoami`, `open <app>`, `theme <nombre>`

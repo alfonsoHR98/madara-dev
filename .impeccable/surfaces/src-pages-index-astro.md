@@ -13,7 +13,7 @@ Modo: Experience con meta Persuade. Visitante: cliente freelance evaluando contr
 
 THESIS: El portafolio es un escritorio en mosaico manejable con teclado; la primera pantalla es un dashboard de paneles con datos reales y un `contactar` visible. Rechaza el "portfolio estilo macOS" (vidrio, semáforos, dock con magnificación, iconos de colores).
 
-OWN-WORLD: Todo en JetBrains Mono autoalojada. Paneles con borde de 1px, esquinas de 2px, título incrustado en el borde superior, separación de 8px entre ventanas. Tema "Madara" de pizarra de tormenta (fondo #0e1114), texto nieve, musgo #9cbf6b como acento de foco y brasa #e0a458 para la marca `>M_` y la acción principal. Temas intercambiables: Tokyo Night, Gruvbox, Rosé Pine y Flexoki (claro).
+OWN-WORLD: Todo en JetBrains Mono autoalojada. Paneles con borde de 1px, esquinas de 2px, título incrustado en el borde superior, separación de 8px entre ventanas. Tema "Madara" de pizarra verdosa (fondo #161d1b), texto nieve, jade #77c792 como acento de foco y brasa #e0a458 para la marca `>M_` y la acción principal. Temas intercambiables: Tokyo Night, Gruvbox, Rosé Pine y Flexoki (claro).
 
 STORY: Entender en 5 s quién es Alfonso y qué hace, ver su trabajo real, escribirle sin buscar.
 
