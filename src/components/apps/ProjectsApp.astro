@@ -13,6 +13,9 @@ const [featured, ...rest] = data.projects;
             <div class="project-body">
                 <h3>{featured.name}</h3>
                 <p>{featured.desc}</p>
+                {featured.highlights.length > 0 && (
+                    <ul class="project-highlights">{featured.highlights.map((item) => <li>{item}</li>)}</ul>
+                )}
                 <p class="project-stack">{featured.tech.map((tech) => <span class="tag">{tech}</span>)}</p>
                 <ProjectLinks name={featured.name} demo={featured.demo} repo={featured.repo} />
             </div>

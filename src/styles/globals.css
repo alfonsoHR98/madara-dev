@@ -1368,6 +1368,25 @@ a.resume-project-card:hover {
     max-width: 62ch;
 }
 
+.project-highlights {
+    display: grid;
+    gap: 0.3rem;
+    max-width: 62ch;
+    color: var(--text-2);
+}
+
+.project-highlights li {
+    position: relative;
+    padding-left: 1.1rem;
+}
+
+.project-highlights li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
 .project-stack {
     display: flex;
     flex-wrap: wrap;

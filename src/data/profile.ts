@@ -66,6 +66,7 @@ export const projects = published(resume.projects as (typeof resume.projects[num
         name: project.name,
         tech: project.keywords ?? [],
         desc: project.summary ?? "",
+        highlights: project.highlights ?? [],
         // Frase corta para sitios estrechos (dashboard, terminal).
         tagline: extra<string>(project, "tagline") ?? project.summary ?? "",
         repo: extra<string>(project, "repo") ?? (isGithub(url) ? url : ""),

@@ -65,8 +65,14 @@
   "projects": [
     {
       "name": "tasktui",
-      "summary": "Gestor de tareas hecho para el teclado, tuyo y en tu propio servidor: TUI y CLI en Go, captura rápida en lenguaje natural, página web instalable y servidor MCP para Claude.",
-      "keywords": ["Go", "Bubble Tea", "SQLite", "Docker", "MCP"],
+      "summary": "Herramienta de tareas para la terminal, en Go: se instala con una línea y puede conectarse a un servidor propio, en casa o en un VPS. La terminal, la web instalable y Claude comparten las mismas tareas en vivo.",
+      "keywords": ["Go", "Bubble Tea", "SQLite", "SSE", "MCP", "Docker"],
+      "highlights": [
+        "Se instala con una línea en macOS y Linux: curl … install.sh | sh",
+        "Servidor propio en Docker: en casa sin abrir puertos (Cloudflare Tunnel), en Dokploy o en un VPS",
+        "tasktui server connect y server status para conectar y diagnosticar",
+        "Terminal, web instalable y Claude (MCP, 13 herramientas) comparten las tareas en vivo"
+      ],
       "url": "https://alfonsohr98.github.io/tasktui/",
       "custom": {
         "madaraOS": {
