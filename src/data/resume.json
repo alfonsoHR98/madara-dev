@@ -65,15 +65,17 @@
   "projects": [
     {
       "name": "tasktui",
-      "summary": "Herramienta de tareas para la terminal, en Go: se instala con una línea y puede conectarse a un servidor propio, en casa o en un VPS. La terminal, la web instalable y Claude comparten las mismas tareas en vivo.",
+      "summary": "Herramienta de tareas para la terminal, en Go: se instala con una línea y puede conectarse a un servidor propio, en casa o en un VPS. La terminal, la web instalable y Claude comparten las mismas tareas en vivo, y la propia TUI trae un chat con IA que conoce la tarea.",
       "keywords": ["Go", "Bubble Tea", "SQLite", "SSE", "MCP", "Docker"],
       "highlights": [
         "Se instala con una línea en macOS y Linux: curl … install.sh | sh",
         "Servidor propio en Docker: en casa sin abrir puertos (Cloudflare Tunnel), en Dokploy o en un VPS",
         "tasktui server connect y server status para conectar y diagnosticar",
-        "Terminal, web instalable y Claude (MCP, 13 herramientas) comparten las tareas en vivo"
+        "Terminal, web instalable y Claude (MCP, 14 herramientas) comparten las tareas en vivo",
+        "Chat con IA dentro de la TUI (c): usa tu agente (claude, codex…) con la tarea como contexto y conserva la conversación",
+        "Cierre con comentario y Registro de lo hecho, con informe por fechas"
       ],
-      "url": "https://alfonsohr98.github.io/tasktui/",
+      "url": "https://tasktui.madara.dev/",
       "custom": {
         "madaraOS": {
           "tagline": "Tus tareas viven en tu terminal.",
